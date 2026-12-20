@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Perfumes, mapped</title>
+<meta name="claude:search" content="Perfumes, para ele e para ela, num mapa interativo, em português e inglês: fresco ↔ quente × leve ↔ profundo, com a sillage votada no fragrantica.com num ranking e o acorde principal na cor; ficha com notas, longevidade e perfumes parecidos; evaporação, cronologia, comparação e concentrações.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500;6..96,700&family=Schibsted+Grotesk:wght@400..700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: rótulo de perfumaria — preciso, calmo, sem enfeites
+   IDEA: um atlas impresso: cada perfume é um ponto, cada secção uma prancha separada por réguas pretas
+   PICTURE: o mapa cartesiano com eixos à escolha, nomes escritos no próprio desenho
+   COLOUR and TYPE: branco + tinta; banda ameixa, a mesma nos dois temas; azul/laranja/água só para dados. Bodoni Moda + Schibsted Grotesk
+   LAYOUT: banda de título, controlos numa linha, mapa + ficha, depois pranchas empilhadas */
+:root{color-scheme:light;--bg:#fff;--ink:#111;--ink2:#2e2e2e;--mut:#555;--line:#e6e6e6;--axis:#bdbdbd;--band:#3d1f45;--onband:#f6efe6;--s1:#257de0;--s2:#f47230;--g-f:#cc3f7a;--g-u:#a0a0a0;--g-m:#1d6fd6;--s3:#00b894;--f-ct:#3aa7c2;--f-ch:#6b7f2a;--f-ar:#1d4f91;--f-fl:#cc3f7a;--f-or:#f0922b;--f-wd:#b9651f;--f-lt:#7a3d12;--disp:"Bodoni Moda",Didot,"Bodoni 72",Georgia,serif;--body:"Schibsted Grotesk","Helvetica Neue",Arial,sans-serif}
+@media (prefers-color-scheme:dark){:root:where(:not([data-theme=light])){color-scheme:dark;--bg:#121212;--ink:#f0f0f0;--ink2:#cfcfcf;--mut:#9a9a9a;--line:#2b2b2b;--axis:#4a4a4a;--band:#3d1f45;--onband:#f6efe6;--s1:#338ced;--s2:#e76624;--g-f:#ec74a6;--g-u:#6e6e6e;--g-m:#6f9bdc;--s3:#00a888;--f-ct:#4cc0da;--f-ch:#a3b84e;--f-ar:#6f9bdc;--f-fl:#ec74a6;--f-or:#f4a043;--f-wd:#c9772f;--f-lt:#a8623a}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#121212;--ink:#f0f0f0;--ink2:#cfcfcf;--mut:#9a9a9a;--line:#2b2b2b;--axis:#4a4a4a;--band:#3d1f45;--onband:#f6efe6;--s1:#338ced;--s2:#e76624;--g-f:#ec74a6;--g-u:#6e6e6e;--g-m:#6f9bdc;--s3:#00a888;--f-ct:#4cc0da;--f-ch:#a3b84e;--f-ar:#6f9bdc;--f-fl:#ec74a6;--f-or:#f4a043;--f-wd:#c9772f;--f-lt:#a8623a}
+/* the title band follows the view: moss (oakmoss, vetiver) for him, plum (rose, fig, berries) for her */
+:root[data-view=him]{--band:#2f3a1c}:root[data-view=her]{--band:#3d1f45}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:450 16px/1.55 var(--body);overflow-x:clip}
+@media (prefers-color-scheme:dark){:root:where(:not([data-theme=light])) body{-webkit-font-smoothing:antialiased}}:root[data-theme=dark] body{-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--disp);font-weight:700;line-height:1.02;text-wrap:balance;margin:0 0 .35em;letter-spacing:-.01em}
+h2{font-size:clamp(28px,3.4vw,40px)}
+p{max-width:66ch;margin:0 0 1em}.mut{color:var(--mut)}.small{font-size:13px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
+.sec{border-top:2px solid var(--ink);padding:28px 0 48px}
+.fig{position:relative}.fig>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+button,select{font:inherit;color:inherit}
+.sel{min-height:44px;font-size:16px;padding:6px 34px 6px 10px;border:1.5px solid var(--ink);border-radius:0;background:var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23888' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 12px center;appearance:none;color:var(--ink);cursor:pointer}
+.tip{text-decoration:underline dotted 1.5px;text-underline-offset:3px;cursor:help}
+.tipfig{margin:8px -11px -8px;padding:6px 10px 2px;background:var(--bg);border:1px solid var(--ink);line-height:0}
+#tipbox{position:fixed;display:none;z-index:50;max-width:min(300px,calc(100vw - 16px));background:var(--ink);color:var(--bg);font-size:13px;line-height:1.45;padding:8px 11px;pointer-events:none;white-space:pre-line}
+:focus-visible{outline:3px solid var(--s1);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.band{background:var(--band);color:var(--onband);transition:background-color .3s}
+.band .wrap{padding-top:18px;padding-bottom:30px}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:14px;font-weight:600}
+.lang{display:flex;border:1.5px solid currentColor}
+.lang button{min-height:40px;min-width:48px;padding:0 12px;border:0;background:none;cursor:pointer;font-weight:600;color:inherit}
+.lang button[aria-pressed=true]{background:var(--onband);color:var(--band)}
+.lng{display:flex;gap:4px;font-size:15px}
+.lng button{min-height:40px;min-width:40px;border:0;background:none;color:inherit;cursor:pointer;font-weight:500;opacity:.7}
+.lng button[aria-pressed=true]{font-weight:700;opacity:1;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}
+.band h1{font-size:clamp(46px,8.5vw,104px);margin:22px 0 0;font-weight:700}
+.band p{font-size:17px;max-width:60ch;margin:0}
+</style>
+<header class="band"><div class="wrap">
+  <div class="bar">
+    <div class="lang" id="aud" role="group" aria-label="Who for / Para quem"><button type="button" data-aud="him" data-t="him" aria-pressed="true">For him</button><button type="button" data-aud="her" data-t="her" aria-pressed="false">For her</button></div>
+    <div class="lng" role="group" aria-label="Language / Idioma"><button type="button" data-lang="en" aria-pressed="true">EN</button><button type="button" data-lang="pt" aria-pressed="false">PT</button></div>
+  </div>
+  <h1 data-t="title">Perfumes, mapped</h1>
+</div></header>
+
+<style>
+.ctl{display:flex;flex-wrap:wrap;gap:14px;align-items:end;padding:22px 0 10px}
+.ctl label.f{display:grid;gap:4px;font-size:13px;color:var(--mut);font-weight:500}
+.ms{position:relative}
+.ms summary{list-style:none;display:flex;align-items:center;font-weight:600}
+.ms summary::-webkit-details-marker{display:none}
+.ms summary span{font-weight:500;color:var(--mut);margin-left:10px}
+.panel{position:absolute;z-index:30;top:calc(100% + 4px);left:0;width:min(580px,calc(100vw - 32px));max-height:min(70vh,580px);overflow:auto;background:var(--bg);border:2px solid var(--ink);padding:14px 16px;box-shadow:6px 6px 0 var(--axis)}
+.panel fieldset{border:0;padding:0;margin:12px 0 0}
+.panel legend{font-size:13px;color:var(--mut);font-weight:600;display:flex;align-items:center;gap:6px;width:100%}
+.lnk{margin:-8px 0 -8px auto;padding:8px 0;border:0;background:none;font:inherit;font-size:13px;font-weight:500;color:var(--ink2);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.lnk:hover{color:var(--ink)}
+.panel label{display:flex;gap:10px;align-items:center;min-height:40px;cursor:pointer}
+.panel input[type=checkbox]{width:20px;height:20px;flex:none;accent-color:var(--ink)}
+.mss{width:100%;min-height:44px;font-size:16px;padding:6px 10px;margin:0;border:1.5px solid var(--ink);border-radius:0;background:var(--bg);color:var(--ink)}
+.panel legend .mut{font-weight:500}.panel label>span{display:block}.panel label svg{vertical-align:-2px;margin-right:6px}.panel .more{font-size:13px;color:var(--mut);margin:2px 0 0}
+.maps{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:40px;padding:16px 0 28px;align-items:stretch}
+.map{height:clamp(360px,38vw,520px)}.silc{display:flex;flex-direction:column;height:clamp(360px,38vw,520px)}@media(max-width:880px){.silc{height:380px}}.silc svg{flex:1;min-height:0}
+.legend{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:14px;color:var(--ink2);margin:22px 0 0}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.lgh{font-weight:600;color:var(--ink)}
+.det{border-top:2px solid var(--ink);padding:16px 0 44px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:40px;align-items:start}
+.fl{display:grid;gap:2px;font-size:13px;color:var(--ink);font-weight:600}
+.tsel{appearance:none;border:0;border-bottom:2px solid transparent;background:transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='10'%3E%3Cpath d='M1 1l7 7 7-7' fill='none' stroke='%23888' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 4px top 18px;font:700 clamp(28px,3vw,36px)/1.05 var(--disp);color:var(--ink);padding:0 34px 4px 0;margin:0 0 6px;width:100%;cursor:pointer;white-space:normal;text-wrap:balance;field-sizing:content}
+.tsel:hover{border-bottom-color:var(--line)}
+.tp summary.tsel{display:block;list-style:none}.tp .panel{font-size:16px;color:var(--ink)}
+.meta{font-size:14px;color:var(--mut);display:flex;flex-wrap:wrap;align-items:center;column-gap:18px}
+.notes3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;padding-top:24px}
+.notes3 b{display:inline-block;font-size:13px;color:var(--ink);font-weight:600}.notes3 .lw{display:block;font-size:12px;color:var(--mut);margin:2px 0 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.notes3 .tk{display:block;height:4px;background:var(--line);border-radius:2px;position:relative;margin-bottom:10px}.notes3 .tk i{position:absolute;top:0;bottom:0;border-radius:2px}
+.notes3 ul{list-style:none;margin:0;padding:0;display:grid;gap:4px;font-size:15px}
+.sim{margin-top:28px}.sim h3{font-family:var(--body);font-size:13px;color:var(--ink);font-weight:600;margin:0 0 8px;padding-bottom:8px;border-bottom:1px solid var(--line)}.sim h3 span{font-weight:400;color:var(--mut)}.sr{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:12px;align-items:center;padding:5px 0;cursor:pointer;font-size:15px}.sr .nm{display:flex;align-items:center;gap:6px;line-height:1.3}.sr .nm svg{flex:none}.sr .bar{height:6px;background:var(--line);border-radius:3px;overflow:hidden}.sr .bar i{display:block;height:100%;background:var(--ink2);border-radius:3px}.sr:hover .nm,.sr:focus-visible .nm{text-decoration:underline}
+.pnote{margin:12px 0 0;font-size:14px;color:var(--ink2)}
+.cm{margin:16px 0 0;display:grid;grid-template-columns:auto minmax(80px,180px) auto;gap:6px 12px;align-items:center;font-size:14px;max-width:340px}.cm .bar{height:6px;background:var(--line);border-radius:3px;overflow:hidden}.cm .bar i{display:block;height:100%;background:var(--ink);border-radius:3px}.cm b{font-weight:600;font-variant-numeric:tabular-nums}
+.cml{grid-column:1/-1;font-size:13px;color:var(--mut);font-weight:400;margin-bottom:2px}.cm .wn{margin-top:12px}.cm .gb{margin-top:14px}.cmw{display:inline-flex;align-items:center;gap:6px}.cmw svg{color:var(--ink2);flex:none}
+.cm .gb{grid-column:1/-1;display:flex;height:10px;border-radius:3px;overflow:hidden;gap:2px;text-decoration:none}.cm .gb i{display:block;height:100%}
+.cmf{grid-column:1/-1;color:var(--mut);font-size:13px}
+.wn{grid-column:1/-1;display:flex;gap:22px;flex-wrap:wrap}.wg{display:flex;gap:4px}
+.wc{display:grid;justify-items:center;gap:4px;width:48px;cursor:help;color:var(--ink2)}.wc small{font-size:10.5px;color:var(--mut);white-space:nowrap}
+.wb{width:12px;height:40px;background:var(--line);border-radius:3px;display:flex;align-items:flex-end;overflow:hidden}.wb i{display:block;width:100%;background:var(--ink);border-radius:3px}
+.gl{grid-column:1/-1;display:flex;justify-content:space-between;gap:8px;font-size:12px;color:var(--ink2);margin-top:-2px}.gl span{display:inline-flex;align-items:center;gap:4px;white-space:nowrap}.gl i{width:8px;height:8px;border-radius:2px;display:inline-block}
+
+a[href*="fragrantica"]{color:inherit;text-decoration:underline;text-decoration-color:color-mix(in srgb,currentColor 28%,transparent);text-underline-offset:3px}a[href*="fragrantica"]:hover{text-decoration-color:currentColor}
+@media(max-width:880px){.maps,.det{grid-template-columns:minmax(0,1fr)}.map{height:380px}.det{gap:8px}.notes3{padding-top:8px}}
+@media(max-width:520px){.notes3{grid-template-columns:minmax(0,1fr);gap:14px}.notes3 ul{display:block}.notes3 li{display:inline}.notes3 li:not(:last-child)::after{content:", "}}
+</style>
+<main class="wrap">
+  <div class="ctl">
+    <details class="ms" id="ms"><summary class="sel" id="msl">…</summary>
+      <div class="panel">
+        <input type="search" class="mss" id="mss" autocomplete="off" spellcheck="false"><div id="msg"></div>
+      </div>
+    </details>
+  </div>
+  <div class="legend" id="legend"></div>
+  <div class="maps">
+    <div class="fig map"><svg id="m1" role="img"></svg></div>
+    <div class="silc"><svg id="silsvg" role="img" width="100%" height="100%"></svg></div>
+  </div>
+  <section class="det" aria-live="polite">
+    <div><div class="fl"><span data-t="focus">Selecionado</span><details class="ms tp" id="rpp"><summary class="tsel" id="rnp"></summary><div class="panel"><input type="search" class="mss" id="rqp" autocomplete="off" spellcheck="false"><div id="rgp"></div></div></details></div><div id="dinfo"></div></div>
+    <div><div class="notes3" id="dnotes"></div><div class="sim" id="sim"></div></div>
+  </section>
+
+<style>
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:40px;align-items:start}
+@media(max-width:880px){.two{grid-template-columns:minmax(0,1fr)}}
+</style>
+
+<style>
+.rs{display:grid;justify-items:start;gap:6px;margin:18px 0 20px}
+.cs{position:relative;display:flex;width:min(100%,440px)}
+.cs .sg{position:absolute;left:12px;top:50%;margin-top:-7px;pointer-events:none}
+.cs .sel{padding-left:52px;width:100%;text-overflow:ellipsis}.cs .rp{width:100%}.rp summary{font-weight:400;cursor:pointer;background-color:var(--bg)}.rp summary .rpn{color:inherit;margin:0;font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rpo{display:flex;gap:10px;align-items:center;width:100%;min-height:40px;padding:0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}.rpo>span{display:block}.rpo svg{vertical-align:-2px;margin-right:6px}.rpo.on{font-weight:700}
+.vs{font-size:14px;color:var(--mut);padding-left:14px}
+#radar{height:clamp(320px,48vw,530px)}
+</style>
+<section class="sec two" id="cmpsec">
+  <div>
+    <div class="rs">
+      <span class="cs"><details class="ms rp" id="rpa"><summary class="sel" aria-label="Perfume A"><svg class="sg" width="30" height="14" aria-hidden="true"><line x1="1" x2="29" y1="7" y2="7" style="stroke:var(--s1)" stroke-width="3"/><circle cx="15" cy="7" r="4.5" style="fill:var(--s1);stroke:var(--bg)" stroke-width="1.5"/></svg><span class="rpn" id="rna"></span></summary><div class="panel"><input type="search" class="mss" id="rqa" autocomplete="off" spellcheck="false"><div id="rga"></div></div></details><input type="hidden" id="ra"></span>
+      <span class="vs" data-t="vs">vs</span>
+      <span class="cs"><details class="ms rp" id="rpb"><summary class="sel" aria-label="Perfume B"><svg class="sg" width="30" height="14" aria-hidden="true"><line x1="1" x2="29" y1="7" y2="7" style="stroke:var(--s2)" stroke-width="3" stroke-dasharray="6 4"/><rect x="10" y="2" width="10" height="10" transform="rotate(45 15 7)" style="fill:var(--s2);stroke:var(--bg)" stroke-width="1.5"/></svg><span class="rpn" id="rnb"></span></summary><div class="panel"><input type="search" class="mss" id="rqb" autocomplete="off" spellcheck="false"><div id="rgb"></div></div></details><input type="hidden" id="rb"></span>
+    </div>
+    <p data-t="cmP" style="margin-top:20px"></p>
+    <p class="small mut" data-t="cmN"></p>
+  </div>
+  <div class="fig" id="radar"><svg id="radsvg" role="img"></svg></div>
+</section>
+
+<style>
+#time{height:220px}
+.eras{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:0;margin-top:22px;border-top:1px solid var(--line)}
+.eras div{padding:12px 16px 4px 0;font-size:14px;color:var(--ink2)}
+.eras b{display:block;font-size:15px;color:var(--ink)}.eras span{color:var(--mut);font-size:13px;white-space:nowrap}
+</style>
+<section class="sec">
+  <h2 data-t="tlH">As modas de cada época</h2>
+  <p data-t="tlP"></p>
+  <div class="fig" id="time"><svg id="timesvg" role="img"></svg></div>
+  <div class="eras" id="eras"></div>
+</section>
+<style>
+#methsec h2{font-size:clamp(20px,2vw,24px)}
+.meth{display:grid;grid-template-columns:160px minmax(0,1fr);gap:10px 24px;margin:14px 0 0;max-width:900px;font-size:13px;line-height:1.5}
+.meth dt{font-weight:600}.meth dd{margin:0;color:var(--ink2)}
+@media(max-width:640px){.meth{grid-template-columns:minmax(0,1fr);gap:2px}.meth dd{margin-bottom:12px}}
+</style>
+<section class="sec" id="methsec">
+  <h2 data-t="methH">Metodologia</h2>
+  <dl class="meth" id="meth"></dl>
+  <p class="small mut" id="credit" style="margin-top:24px;padding-bottom:40px"></p>
+</section>
+</main>
+
+<script>
+{
+const T={
+pt:{title:"Perfumes, mapeados",
+
+nSel:n=>`Escolher perfumes <span>${n} no mapa</span>`,reset:"Repor",resetT:"Voltar à seleção inicial",him:"Para ele",her:"Para ela",forHim:"para ele",forHer:"para ela",votedTip:(s,n)=>`${s}\n\n${n.toLocaleString("pt-PT")} votos no Fragrantica sobre se o perfume é para mulher, unissexo ou para homem. Os votos «mais para» contam para o lado para onde pendem.`,lean:["feminino","unissexo","masculino"],msQ:"Procurar nome, marca ou nota",msSel:"Na seleção",msPop:"Mais populares primeiro",msMore:n=>`e mais ${n.toLocaleString("pt-PT")}: escreve acima para os encontrar`,msNone:"Nenhum perfume com esse nome.",msMoreQ:n=>`e mais ${n.toLocaleString("pt-PT")}: escreve mais para filtrar`,
+lo:"Pouco",hi:"Muito",
+empty:"Escolhe pelo menos um perfume na lista acima.",loading:"A carregar…",
+
+focus:"Selecionado",simH:"Parecidos com este",simS:a=>`segundo votos no ${a}`,simV:(u,d)=>`${u.toLocaleString("pt-PT")} dizem que sim, ${d.toLocaleString("pt-PT")} que não`,win:["primeiros ~30 min","~20 min a ~3 h","~1 h ao fim do dia"],sil:"Sillage",lon:"Longevidade",silTip:"O rasto que o perfume deixa no ar à tua volta.",lonTip:"Quantas horas o perfume se mantém na pele.",cmV:n=>`${n.toLocaleString("pt-PT")} votos no`,cmMiss:"Sem votos suficientes",cmLead:a=>`Segundo quem votou no ${a}:`,cmFewB:"poucos votos para mostrar sillage e longevidade",seasons:["primavera","verão","outono","inverno"],dayNight:["de dia","à noite"],cmVotes:n=>`${n.toLocaleString("pt-PT")} votos`,fam:"Família",famTip:"A família vem do grupo olfativo do Fragrantica. Se o grupo junta duas, como Amadeirado aromático, conta a que tem os acordes mais fortes no perfume. Cada família tem a sua cor e forma.",famGuess:"estimada",msNote:"nota",cmFam:a=>`Acordes que contam aqui: ${a}…`,famGuessTip:"O Fragrantica não dá família a este perfume. Esta é a família da maioria dos 15 perfumes com os acordes mais parecidos.",mid:"a meio",less:x=>`menos ${x} do que a média`,pulls:(a,b,c,d,n)=>`${a} ${n>1?"puxam":"puxa"} para ${b}, ${c} para ${d}`,some:"algum",top:"Topo",heart:"Coração",base:"Base",notes:"Notas (sem divisão em topo, coração e base)",
+tlH:"As modas de cada época",tlP:"Os perfumes selecionados por ano de lançamento, sobre as modas de cada época. Muitos seguem a moda do seu tempo, alguns não.",to:"até 1985",since:"2020 →",
+keys:[["Topo","Primeiros 5–30 min. Citrinos, ervas, notas marinhas: a primeira impressão, e a que mais engana."],["Coração","De ~20 min a 3 h. Flores, especiarias, lavanda: a personalidade do perfume."],["Base","De ~1 h até ao fim. Madeiras, almíscar, âmbar, couro, baunilha: o que fica na roupa no dia seguinte."]],
+hours:"h",inten:"intensidade",thr:"limite do que se sente",
+cmP:'Um <span class="tip" tabindex="0" data-tip="Grupo de notas que, juntas, dão um cheiro reconhecível: aquático, aromático, amadeirado…">acorde</span> é um cheiro dentro do perfume. O radar junta os acordes de cada perfume por família e mostra quanto pesa cada uma.',cmN:"Famílias que costumam andar juntas ficam lado a lado.",
+vs:"vs",methH:"Metodologia",
+meth:n=>[["Os dados",`${n.toLocaleString("pt-PT")} perfumes do Fragrantica, um site onde fãs de perfume votam, cada um com pelo menos 100 votos no rasto e 100 na duração: o bastante para essas médias serem fiáveis. Tudo o que a página mostra vem desses votos por regras fixas: nenhum valor foi posto à mão num perfume.`],
+ ["Popularidade","A lista começa pelos perfumes mais populares. Contar só votos favoreceria os antigos, que tiveram anos para os juntar, por isso os votos de cada perfume são descontados pelos anos que está no Fragrantica: desde o lançamento, ou desde 2007, quando o site abriu. O desconto não foi escolhido à mão: vem de quão depressa os perfumes mais votados de cada idade foram juntando votos. Assim, os sucessos recentes aparecem ao lado dos clássicos."],
+ ["Famílias","A família vem do grupo olfativo do Fragrantica, como «Amadeirado aromático». Se o grupo junta duas famílias, conta a que tem os acordes mais fortes no perfume. Os perfumes sem grupo recebem a família dos perfumes com os acordes mais parecidos, e o cartão diz que é estimada."],
+ ["Acordes agrupados","O Fragrantica dá nomes diferentes a cheiros parecidos (marinho, aquático, ozónico), por isso o radar junta os acordes por família. Cada acorde conta para a família em cujos perfumes aparece mais vezes do que seria de esperar: o marinho aparece em perfumes aromáticos quatro vezes mais do que o acaso daria, por isso conta como Aromático. Cada raio mostra o acorde mais forte da sua família."],
+ ["Mapa","Os eixos não foram escolhidos à mão: são as duas direções em que os acordes dos perfumes mais variam (análise de componentes principais). Com todos os perfumes juntos, a maior diferença seria entre masculinos e femininos: o primeiro eixo iria de uns aos outros, e cada vista ficaria espremida em metade do mapa. Por isso, cada perfume é primeiro comparado com o perfume médio da sua vista, como quem mede a altura de cada pessoa contra a média do seu grupo, adultos ou crianças, para ver quem é alto para o seu grupo. Os nomes vêm dos acordes que mais pesam em cada ponta: de fresco e herbáceo (citrinos, ervas) a quente e doce (notas doces, baunilha), e de leve e frutado (citrinos, fruta) a profundo e amadeirado (madeiras, especiarias quentes)."],
+
+ ["Evaporação","As curvas de topo, coração e base são um esboço do que se costuma dizer sobre cada camada, não uma medição."],
+ ["Épocas","Os nomes e textos das épocas foram escritos à mão a partir da história da perfumaria; não vêm dos dados."]],
+credit:(a,b,c)=>`Dados: votos da comunidade do ${a}, através do conjunto de dados ${b} (${c}).`,
+
+docTitle:"Perfumes, mapeados"},
+en:{title:"Perfumes, mapped",
+
+nSel:n=>`Choose perfumes <span>${n} on the map</span>`,reset:"Reset",resetT:"Back to the starting set",him:"For him",her:"For her",forHim:"for him",forHer:"for her",votedTip:(s,n)=>`${s}\n\n${n.toLocaleString("en")} Fragrantica votes on whether the perfume is for women, unisex or for men. «Leans» votes count for the side they lean to.`,lean:["feminine","unisex","masculine"],msQ:"Search name, brand or note",msSel:"Selected",msPop:"Most popular first",msMore:n=>`and ${n.toLocaleString("en")} more: type above to find them`,msNone:"No perfume by that name.",msMoreQ:n=>`and ${n.toLocaleString("en")} more: keep typing to narrow it down`,
+lo:"Little",hi:"Lots",
+empty:"Pick at least one perfume from the list above.",loading:"Loading…",
+
+focus:"Selected",simH:"Similar to this",simS:a=>`by votes on ${a}`,simV:(u,d)=>`${u.toLocaleString("en")} say yes, ${d.toLocaleString("en")} no`,win:["first ~30 min","~20 min to ~3 h","~1 h to end of day"],sil:"Sillage",lon:"Longevity",silTip:"The trail the perfume leaves in the air around you.",lonTip:"How many hours the perfume stays on skin.",cmV:n=>`${n.toLocaleString("en")} votes on`,cmMiss:"Not enough votes",cmLead:a=>`According to ${a} voters:`,cmFewB:"too few votes to show sillage and longevity",seasons:["spring","summer","autumn","winter"],dayNight:["day","night"],cmVotes:n=>`${n.toLocaleString("en")} votes`,fam:"Family",famTip:"The family comes from Fragrantica's olfactory group. When the group names two, as in Woody Aromatic, the one whose accords are stronger in the perfume counts. Each family has its own colour and shape.",famGuess:"estimated",msNote:"note",cmFam:a=>`Accords counted here: ${a}…`,famGuessTip:"Fragrantica gives this perfume no family. This is the family of most of the 15 perfumes with the closest accords.",mid:"in between",less:x=>`less ${x} than average`,pulls:(a,b,c,d,n)=>`${a} ${n>1?"pull":"pulls"} toward ${b}, ${c} toward ${d}`,some:"some",top:"Top",heart:"Heart",base:"Base",notes:"Notes (not split into top, heart and base)",
+tlH:"The fashions of each era",tlP:"The selected perfumes by release year, against the fashions of each era. Many follow the fashion of their time, some don't.",to:"to 1985",since:"2020 →",
+keys:[["Top","First 5–30 min. Citrus, herbs, marine notes: the first impression, and the most misleading."],["Heart","From ~20 min to 3 h. Flowers, spices, lavender: the perfume's personality."],["Base","From ~1 h to the end. Woods, musk, amber, leather, vanilla: what's still on your clothes the next day."]],
+hours:"h",inten:"intensity",thr:"edge of what you can smell",
+cmP:'An <span class="tip" tabindex="0" data-tip="A group of notes that together make a recognisable smell: aquatic, aromatic, woody…">accord</span> is a smell inside a perfume. The radar sorts each perfume\'s accords by family and shows how strong each is.',cmN:"Families that often go together sit next to each other.",
+vs:"vs",methH:"Methodology",
+meth:n=>[["The data",`${n.toLocaleString("en")} perfumes from Fragrantica, a site where perfume fans vote, each with at least 100 votes on sillage and 100 on longevity: enough for those averages to hold. Everything on the page comes from those votes through fixed rules: no value was set by hand for a perfume.`],
+ ["Popularity","The list starts with the most popular perfumes. Counting votes alone would favour old perfumes, which had years to collect them, so each perfume\'s votes are discounted by its years on Fragrantica: since its release, or since 2007, when the site opened. The discount wasn\'t picked by hand: it comes from how fast the most-voted perfumes of each age gathered votes. That way recent hits show up next to the classics."],
+ ["Families","The family comes from Fragrantica's olfactory group, such as \u201cWoody Aromatic\u201d. When the group names two families, the one whose accords are stronger in the perfume counts. Perfumes without a group get the family of the perfumes with the closest accords, and the card says it is estimated."],
+ ["Grouped accords","Fragrantica gives different names to similar smells (marine, aquatic, ozonic), so the radar groups the accords by family. Each accord counts toward the family whose perfumes have it more often than expected: marine turns up in aromatic perfumes four times more often than chance would give, so it counts as Aromatic. Each spoke shows the strongest accord of its family."],
+ ["Map","The axes weren\'t picked by hand: they are the two directions in which perfumes\' accords vary most (principal component analysis). With all perfumes together, the biggest difference would be men\'s against women\'s: the first axis would run from one to the other, and each view would be squeezed into half the map. So each perfume is first compared with the average perfume of its view, like measuring each person\'s height against their own group\'s average, adults or children, to see who is tall for their group. The names come from the accords that weigh most at each end: from fresh and herbal (citrus, herbs) to warm and sweet (sweet notes, vanilla), and from light and fruity (citrus, fruit) to deep and woody (woods, warm spices)."],
+
+ ["Evaporation","The top, heart and base curves sketch what is usually said about each layer; they aren't a measurement."],
+ ["Eras","The eras' names and texts were written by hand from perfumery's history; they don't come from the data."]],
+credit:(a,b,c)=>`Data: community votes on ${a}, through the ${b} dataset (${c}).`,
+
+docTitle:"Perfumes, mapped"}};
+
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
+const css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const ls={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
+let lang=ls.get("pf-lang")==="pt"?"pt":"en";
+const t=k=>T[lang][k];
+
+/* tooltips: one floating box, works for HTML and SVG, mouse, keyboard and touch */
+const tb=document.createElement("div");tb.id="tipbox";tb.setAttribute("role","tooltip");document.body.appendChild(tb);
+let tipEl=null;
+let evoSvg=null;
+const showTip=el=>{tb.textContent=el.getAttribute("data-tip");if(el.dataset.evo&&evoSvg)tb.insertAdjacentHTML("beforeend",`<div class="tipfig">${evoSvg(274,150,+el.dataset.evo)}</div>`);tb.style.display="block";const r=el.getBoundingClientRect(),w=tb.offsetWidth,h=tb.offsetHeight;tb.style.left=Math.min(Math.max(8,r.left+r.width/2-w/2),innerWidth-w-8)+"px";let y=r.bottom+8;if(y+h>innerHeight-8)y=r.top-h-8;tb.style.top=y+"px";tipEl=el};
+const hideTip=()=>{tb.style.display="none";tipEl=null};
+const tipOf=e=>e.target.closest?e.target.closest("[data-tip]"):null;
+document.addEventListener("pointerover",e=>{if(e.pointerType==="touch")return;const x=tipOf(e);x?showTip(x):hideTip()});
+document.addEventListener("focusin",e=>{const x=tipOf(e);x?showTip(x):hideTip()});
+document.addEventListener("click",e=>{const x=tipOf(e);if(x&&!x.closest(".pt")){tipEl===x?hideTip():showTip(x)}else if(!x)hideTip()},true);
+addEventListener("scroll",hideTip,{passive:true});
+
+/* family icons, drawn in a unit box about ±1.4 and scaled; strokes keep their width */
+const ICON={
+ citrus:{d:"M-1.45 .7A1.45 1.45 0 0 1 1.45 .7Z",x:"M0 .7V-.55M0 .7L-.9-.15M0 .7L.9-.15"},
+ leaf:{d:"M-1.25 1.2C-1.3-.4-.2-1.35 1.3-1.3C1.35 .25 .35 1.25-1.25 1.2Z",x:"M-1.1 1.05L.7-.7"},
+ tree:{d:"M0-1.5L1.2 .55H.28V1.3H-.28V.55H-1.2Z"},
+ hide:{d:"M-.85-1.2Q0-.85 .85-1.2Q.75-.55 1.3-.2Q.9 .35 1.1 1.2Q0 .9-1.1 1.2Q-.9 .35-1.3-.2Q-.75-.55-.85-1.2Z"},
+ flower:{d:"M-.55 -.80a.55 .55 0 1 0 1.1 0a.55 .55 0 1 0 -1.1 0ZM.21 -.25a.55 .55 0 1 0 1.1 0a.55 .55 0 1 0 -1.1 0ZM-.08 .65a.55 .55 0 1 0 1.1 0a.55 .55 0 1 0 -1.1 0ZM-1.02 .65a.55 .55 0 1 0 1.1 0a.55 .55 0 1 0 -1.1 0ZM-1.31 -.25a.55 .55 0 1 0 1.1 0a.55 .55 0 1 0 -1.1 0ZM-.60 .00a.6 .6 0 1 0 1.2 0a.6 .6 0 1 0 -1.2 0Z",x:"M-.22 0a.22 .22 0 1 0 .44 0a.22 .22 0 1 0-.44 0"},
+ moon:{d:"M.75-1.15A1.38 1.38 0 1 0 .75 1.15A1.7 1.7 0 0 1 .75-1.15Z"},
+ acorn:{d:"M-1.25-.3Q-1.25-1.2 0-1.2Q1.25-1.2 1.25-.3ZM-.12-1.15V-1.5H.12V-1.15ZM-.95-.12H.95Q.95 1.05 0 1.5Q-.95 1.05-.95-.12Z"}
+};
+const shape=(f,x,y,r,attrs)=>{const ic=ICON[f]||ICON.moon,tr=`transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${(r).toFixed(2)})"`;
+ return `<g ${tr}><path d="${ic.d}" ${attrs} vector-effect="non-scaling-stroke"/>${ic.x&&r>=5?`<path d="${ic.x}" fill="none" style="stroke:var(--bg)" stroke-width="1.2" stroke-linecap="round" vector-effect="non-scaling-stroke"/>`:""}</g>`};
+const glyph=(f,size=18,col="currentColor")=>`<svg width="${size}" height="${size}" aria-hidden="true">${shape(f,size/2,size/2,size/3.2,`fill="${col}"`)}</svg>`;
+
+$("m1").innerHTML=`<text x="20" y="40" fill="#888">${T[lang].loading}</text>`;
+
+fetch("data/perfumes.json").then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(D=>init(D)).catch(err=>{$("m1").innerHTML=`<text x="20" y="40" fill="#c00">Could not load data/perfumes.json (${esc(err.message)})</text>`});
+
+function init(D){
+ /* popularity: raters discounted for the years a perfume has had to collect them (exponent fitted in build_page.py) */
+ const POP=p=>{const{since,year,exponent}=D.popularity;return p.people/(year-Math.max(p.year||since,since)+2)**exponent};
+ const P=D.perfumes,BY=new Map(P.map(p=>[p.id,p])),byId=id=>BY.get(id),FAM=D.families,L=o=>o?o[lang]??o.pt:"";
+ const cmOk=p=>p.community&&Math.min(p.community.sillageVotes,p.community.longevityVotes)>=D.community.minVotes;
+ const dimAx=d=>d.community?({n:L(d.name),lo:L(d.lo),hi:L(d.hi),tip:L(d.tip),min:D.community.scales[d.community][0],max:D.community.scales[d.community][1],levels:d.levels.map(L),real:true,g:p=>cmOk(p)?p.community[d.community]:null,votes:p=>p.community[d.community+"Votes"],scale:D.community.scales[d.community][1]})
+  :({n:L(d.name),lo:L(d.lo),hi:L(d.hi),mid:t("mid"),tip:L(d.tip),min:0,max:10,g:p=>p.dims[d.key],acc:d.accords});
+ /* the accords that push a perfume along an axis: each one's distance from the average perfume times its weight */
+ const pull=(A,p)=>{
+  if(!A.acc)return"";
+  const v=A.g(p),and=new Intl.ListFormat(lang,{type:"conjunction"}),nm=o=>L(D.accords[o.a]?.name||{pt:o.a,en:o.a}).toLowerCase();
+  const c=Object.entries(A.acc).map(([a,[w,m]])=>{const x=p.accords[a]||0;return{a,c:(x-m)*w,has:x>m}});
+  const side=(sg,n,hasOnly)=>{const l=c.filter(o=>o.c*sg>0&&(!hasOnly||o.has)).sort((a,b)=>(b.c-a.c)*sg);return l.slice(0,n).filter(o=>o.c*sg>=l[0].c*sg*.3)};
+  const say=l=>{const y=l.filter(o=>o.has).map(nm),n=l.filter(o=>!o.has).map(nm);return[y.length?and.format(y):"",n.length?t("less")(and.format(n)):""].filter(Boolean).join("; ")};
+  if(v<3.5||v>=6.5)return say(side(v<3.5?-1:1,3));
+  const hi=side(1,2,true),lo=side(-1,2,true);
+  return hi.length&&lo.length?t("pulls")(say(hi),A.hi.toLowerCase(),say(lo),A.lo.toLowerCase(),hi.length):"";
+ };
+ const MAPS=[["m1","temp","depth"]];
+ const SIL=()=>D.dims.find(d=>d.community),sizeR=(p,me)=>me?9:6.5;
+ /* for him / for her: unisex perfumes are in both; each view keeps its own selection */
+ let aud=ls.get("pf-aud")==="her"?"her":"him",on,sel;
+ document.documentElement.dataset.view=aud;
+ const DEF=()=>D.defaults[aud],inAud=p=>p.for==="both"||p.for===aud;
+ let AP=P.filter(inAud);
+ const load=()=>{sel=DEF().focus;try{const s=JSON.parse(ls.get("pf-sel-"+aud)||"null");const ok=Array.isArray(s)?s.filter(byId):[];on=new Set(ok.length||Array.isArray(s)&&!s.length?ok:DEF().selected)}catch(e){on=new Set(DEF().selected)}};
+ load();
+ const save=()=>ls.set("pf-sel-"+aud,JSON.stringify([...on]));
+ const shown=()=>P.filter(p=>on.has(p.id));
+ /* the legend lists only the families of the perfumes on the map */
+ const fillLegend=()=>{const here=new Set(shown().map(p=>p.family));
+  $("legend").innerHTML=`<b class="lgh tip" tabindex="0" data-tip="${esc(t("famTip"))}">${t("fam")}</b>`+Object.entries(FAM).filter(([k])=>here.has(k)).map(([k,f])=>`<span class="tip" tabindex="0" data-tip="${esc(L(f.tip))}">${glyph(f.shape,18,`var(--f-${k})`)}${esc(L(f.name))}</span>`).join("")};
+ const noteTxt=id=>{const n=D.notes[id];if(!n)return esc(id);const nm=esc(n[lang]||n.pt);return n.def?`<span class="tip" tabindex="0" data-tip="${esc(L(n.def))}">${nm}</span>`:nm};
+
+ /* glossary: wrap known terms in running text with a tooltip */
+ const escRe=x=>x.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");
+ let GL=null;
+ const buildGL=()=>{const m=new Map();for(const g of D.glossary||[])for(const w of (g.terms[lang]||[]))m.set(w.toLowerCase(),L(g.def));
+  const keys=[...m.keys()].sort((a,b)=>b.length-a.length);GL={m,re:keys.length?new RegExp(`(?<![\\p{L}])(${keys.map(escRe).join("|")})(?![\\p{L}])`,"giu"):null}};
+ const SKIP="[data-tip],svg,select,option,script,style,button,summary,h1,h2,h3,.lang,.lng,label";
+ const gloss=root=>{if(!GL)buildGL();if(!GL.re||!root)return;
+  const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.nodeValue.trim()&&!n.parentElement.closest(SKIP)?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT});
+  const nodes=[];while(w.nextNode())nodes.push(w.currentNode);
+  for(const n of nodes){const txt=n.nodeValue;GL.re.lastIndex=0;if(!GL.re.test(txt))continue;GL.re.lastIndex=0;
+   const f=document.createDocumentFragment();let last=0,m;
+   while((m=GL.re.exec(txt))){f.append(txt.slice(last,m.index));const sp=document.createElement("span");sp.className="tip";sp.tabIndex=0;sp.setAttribute("data-tip",GL.m.get(m[1].toLowerCase()));sp.textContent=m[1];f.append(sp);last=m.index+m[1].length}
+   f.append(txt.slice(last));n.replaceWith(f)}};
+
+ /* static text */
+ const applyText=()=>{
+  document.documentElement.lang=lang==="pt"?"pt-PT":"en";document.title=t("docTitle");
+  for(const el of document.querySelectorAll("[data-t]")){const v=t(el.dataset.t);if(typeof v==="string")el.innerHTML=v}
+  for(const b of document.querySelectorAll("[data-lang]"))b.setAttribute("aria-pressed",b.dataset.lang===lang);
+  for(const b of document.querySelectorAll("[data-aud]"))b.setAttribute("aria-pressed",b.dataset.aud===aud);
+  {const C=D.community,a=x=>`<a href="${esc(x[1])}" target="_blank" rel="noopener" style="color:inherit">${esc(x[0])}</a>`;$("meth").innerHTML=t("meth")(P.length).map(([k,v])=>`<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("");$("credit").innerHTML=t("credit")(a([C.source,C.url]),a([C.dataset,C.datasetUrl]),a([C.license,C.licenseUrl]))}
+  $("eras").innerHTML=D.eras.map(e=>`<div><b>${esc(L(e[aud].name))}</b><span>${e.from===1900?t("to"):e.to===2030?t("since"):e.from+"–"+e.to}</span><br>${esc(L(e[aud].text))}</div>`).join("");
+  for(const id of ["mss","rqa","rqb","rqp"]){$(id).placeholder=t("msQ");$(id).setAttribute("aria-label",t("msQ"))}fillMs();
+  fillRs();
+ };
+
+ /* radar pickers: the same search and list as the multi-select, picking one perfume */
+ const rsLab=()=>{for(const k of "ab"){const p=byId($("r"+k).value);$("rn"+k).textContent=p?p.name:""}};
+ /* side by side: A is the card's perfume; B the last perfume ticked in the list, at first the least popular one on the map; never the same as A */
+ const fewest=()=>shown().filter(p=>p.id!==$("ra").value).sort((x,y)=>POP(x)-POP(y))[0]?.id;
+ const fillRs=()=>{if(!byId($("ra").value))$("ra").value=DEF().compareA;if(!byId($("rb").value))$("rb").value=fewest()||DEF().compareB;rsLab()};
+ /* search, shared by the multi-select and the radar pickers. Each perfume's words carry a weight by field:
+    name 3, family 2, Fragrantica group 1.5, accord 2 × its strength, note .8. A query word scores its best match
+    (whole word 1, word start .9, one typo .7 only when no word matches as typed, inside a word .4) times that weight, and rarer query words count
+    more (idf). Every query word must match. Raters and the other view only nudge the score. */
+ const norm=x=>x.normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase();
+ const toks=x=>norm(x).split(/[^a-z0-9]+/).filter(Boolean);
+ const both=o=>o?`${o.pt} ${o.en}`:"";
+ const IDX=P.map(p=>{const m=new Map(),add=(x,w,why)=>{for(const k of toks(x)){const o=m.get(k);if(!o||o.w<w)m.set(k,{w,why})}};
+  add(p.name,3,null);add(both(FAM[p.family].name),2,["fam"]);
+  for(const g of (p.group||"").split(" ").filter(Boolean))add(`${g} ${both(D.groupWords[g])}`,1.5,["grp"]);
+  for(const[a,v]of Object.entries(p.accords))add(`${a} ${both(D.accords[a]?.name)}`,2*v/10,["acc",a,v]);
+  for(const n of ["top","heart","base","flat"].flatMap(l=>p[l]||[]))add(both(D.notes[n]),.8,["note",n]);
+  return m});
+ const VOC=new Map();for(const m of IDX)for(const k of m.keys())VOC.set(k,(VOC.get(k)||0)+1);
+ const typo=(a,b)=>{/* Damerau-Levenshtein distance is at most 1 */if(Math.abs(a.length-b.length)>1)return false;let i=0;while(i<a.length&&a[i]===b[i])i++;
+  return a.slice(i+1)===b.slice(i+1)||a.slice(i+1)===b.slice(i)||a.slice(i)===b.slice(i+1)||(a[i]===b[i+1]&&a[i+1]===b[i]&&a.slice(i+2)===b.slice(i+2))};
+ const qual=(q,k)=>k===q?1:k.startsWith(q)?.9:q.length>=4&&typo(q,k)?.7:q.length>=3&&k.includes(q)?.4:0;
+ const rank=text=>{const qs=toks(text);if(!qs.length)return null;
+  const M=qs.map(q=>{let hit=new Map(),df=0;for(const k of VOC.keys()){const v=qual(q,k);if(v)hit.set(k,v)}
+   if([...hit.values()].some(v=>v>=.9))hit=new Map([...hit].filter(([,v])=>v!==.7));
+   for(const k of hit.keys())df+=VOC.get(k);return{hit,idf:Math.log(1+P.length/(1+Math.min(df,P.length)))}});
+  const out=new Map();
+  P.forEach((p,i)=>{let s=0,top=0,why=null;
+   for(const{hit,idf}of M){let b=0,bw=null;for(const[k,e]of IDX[i]){const v=hit.get(k);if(v&&v*e.w>b){b=v*e.w;bw=e.why}}if(!b)return;s+=idf*b;if(idf*b>top){top=idf*b;why=bw}}
+   out.set(p.id,{s:s*(1+.04*Math.log10(POP(p)/1000))*(inAud(p)?1:.85),why})});
+  return out};
+ const whyTxt=(p,w)=>!w?"":w[0]==="acc"?`${L(D.accords[w[1]]?.name)||w[1]} ${fmt1(w[2])}`:w[0]==="note"?`${t("msNote")}: ${L(D.notes[w[1]])}`:w[0]==="grp"?groupName(p.group):`${t("fam")}: ${L(FAM[p.family].name)}`;
+ const MSMAX=50;
+ const msBody=(p,w)=>`<span>${glyph(FAM[p.family].shape,14,`var(--f-${p.family})`)}${esc(p.name)}${p.year?` <span class="mut small">${p.year}</span>`:""}${inAud(p)?"":` <span class="mut small">(${t(p.for==="him"?"forHim":"forHer")})</span>`}${w?` <span class="mut small">${esc(whyTxt(p,w))}</span>`:""}</span>`;
+ const msItem=(p,w)=>`<label><input type="checkbox" value="${esc(p.id)}"${on.has(p.id)?" checked":""}>${msBody(p,w)}</label>`;
+ // the "Reset" link shows only while the selection differs from the view's starting set
+ const moved=()=>{const d=DEF().selected;return on.size!==d.length||d.some(i=>!on.has(i))};
+ const msHead=(n,q)=>`${t("msSel")} <span class="mut">${n}</span>${!q&&moved()?`<button type="button" class="lnk" title="${t("resetT")}">${t("reset")}</button>`:""}`;
+ const msList=(text,item)=>{
+  const R=rank(text),q=!!R,hit=p=>!R||R.has(p.id),by=(x,y)=>R?R.get(y.id).s-R.get(x.id).s:0,row=p=>item(p,R?.get(p.id).why);
+  const mine=P.filter(p=>on.has(p.id)&&hit(p)).sort(by);
+  let h=mine.length||(!q&&moved())?`<fieldset><legend id="msh">${msHead(mine.length,q)}</legend>${mine.map(row).join("")}</fieldset>`:"",n=mine.length;
+  const rest=(q?P:AP).filter(p=>!on.has(p.id)&&hit(p)).sort(by),max=q?200:MSMAX;n+=rest.length;
+  if(rest.length)h+=`<fieldset>${q?"":`<legend>${t("msPop")}</legend>`}${rest.slice(0,max).map(row).join("")}${rest.length>max?`<p class="more">${t(q?"msMoreQ":"msMore")(rest.length-max)}</p>`:""}</fieldset>`;
+  return n?h:`<p class="more">${t("msNone")}</p>`;
+ };
+ const fillMs=()=>{$("msg").innerHTML=msList($("mss").value,msItem)};
+ const fillRp=k=>{const cur=$("r"+k).value;$("rg"+k).innerHTML=msList($("rq"+k).value,(p,w)=>`<button type="button" class="rpo${p.id===cur?" on":""}" data-id="${esc(p.id)}"${p.id===cur?' aria-current="true"':""}>${msBody(p,w)}</button>`)};
+ for(const k of "ab"){
+  $("rq"+k).addEventListener("input",()=>fillRp(k));
+  $("rp"+k).addEventListener("toggle",()=>{if($("rp"+k).open){fillRp(k);if(matchMedia("(pointer:fine)").matches)$("rq"+k).focus()}});
+  $("rg"+k).addEventListener("click",e=>{const b=e.target.closest("[data-id]");if(!b)return;$("r"+k).value=b.dataset.id;$("rp"+k).open=false;$("rq"+k).value="";drawCmp()});
+ }
+ const syncMs=()=>{for(const c of $("msg").querySelectorAll("input"))c.checked=on.has(c.value);$("msl").innerHTML=t("nSel")(on.size)};
+ $("msg").addEventListener("change",e=>{const c=e.target;c.checked?on.add(c.value):on.delete(c.value);if(c.checked)sel=c.value;
+  if(c.checked&&c.value!==$("ra").value)$("rb").value=c.value;else if(!c.checked&&$("rb").value===c.value)$("rb").value="";
+  refresh();fillRs();drawCmp();if($("msh")&&!$("mss").value.trim())$("msh").innerHTML=msHead(on.size,false)});
+ $("mss").addEventListener("input",fillMs);
+ $("ms").addEventListener("toggle",()=>{if($("ms").open){fillMs();if(matchMedia("(pointer:fine)").matches)$("mss").focus()}});
+ $("msg").addEventListener("click",e=>{if(!e.target.closest(".lnk"))return;e.stopPropagation();on=new Set(DEF().selected);sel=DEF().focus;refresh();fillMs()});
+ document.addEventListener("click",e=>{for(const d of document.querySelectorAll("details.ms"))if(!d.contains(e.target))d.open=false});
+ document.addEventListener("keydown",e=>{if(e.key==="Escape"){for(const d of document.querySelectorAll("details.ms"))d.open=false;hideTip()}});
+
+ for(const b of document.querySelectorAll("[data-aud]"))b.addEventListener("click",()=>{if(b.dataset.aud===aud)return;aud=b.dataset.aud;ls.set("pf-aud",aud);document.documentElement.dataset.view=aud;AP=P.filter(inAud);load();$("ra").value="";$("rb").value="";$("mss").value="";applyText();refresh();drawCmp()});
+ for(const b of document.querySelectorAll("[data-lang]"))b.addEventListener("click",()=>{lang=b.dataset.lang;GL=null;ls.set("pf-lang",lang);applyText();refresh();drawCmp()});
+
+ /* map */
+ const fmt1=v=>v.toLocaleString(lang==="pt"?"pt-PT":"en",{minimumFractionDigits:1,maximumFractionDigits:1});
+ const word=(a,v,p)=>a.real?`${fmt1(v)}/${a.scale} (${t("cmV")(a.votes(p))} fragrantica.com)`:v<3.5?a.lo.toLowerCase():v<6.5?a.mid:a.hi.toLowerCase();
+ const dim=k=>dimAx(D.dims.find(d=>d.key===k));
+ const drawOne=(mapsvg,A,B)=>{
+  const W=mapsvg.clientWidth,H=mapsvg.clientHeight;if(!W)return;
+  mapsvg.setAttribute("aria-label",`${A.n} × ${B.n}`);
+  const sm=W<520,pl=sm?42:50,pb=sm?44:48,pt=8,pr=8,iw=W-pl-pr,ih=H-pt-pb,X=v=>pl+(v-A.min)/(A.max-A.min)*iw,Y=v=>pt+ih-(v-B.min)/(B.max-B.min)*ih;
+  const ink=css("--ink"),ink2=css("--ink2"),mut=css("--mut"),bg=css("--bg"),line=css("--line"),axis=css("--axis");
+  let s="";
+  const q=(a,f)=>a.min+(a.max-a.min)*f;
+  for(const f of [.25,.75]){if(!A.real)s+=`<line x1="${X(q(A,f))}" x2="${X(q(A,f))}" y1="${pt}" y2="${pt+ih}" stroke="${line}"/>`;if(!B.real)s+=`<line x1="${pl}" x2="${pl+iw}" y1="${Y(q(B,f))}" y2="${Y(q(B,f))}" stroke="${line}"/>`}
+  if(!A.real)s+=`<line x1="${X(q(A,.5))}" x2="${X(q(A,.5))}" y1="${pt}" y2="${pt+ih}" stroke="${axis}" stroke-dasharray="3 4"/>`;
+  if(!B.real)s+=`<line x1="${pl}" x2="${pl+iw}" y1="${Y(q(B,.5))}" y2="${Y(q(B,.5))}" stroke="${axis}" stroke-dasharray="3 4"/>`;
+  else for(let v=Math.ceil(B.min);v<=B.max;v++)s+=`<line x1="${pl}" x2="${pl+iw}" y1="${Y(v)}" y2="${Y(v)}" stroke="${line}"/><text x="${pl+4}" y="${Y(v)-4}" font-size="11" fill="${mut}">${v}</text>`;
+  s+=`<line x1="${pl}" x2="${pl+iw}" y1="${pt+ih}" y2="${pt+ih}" stroke="${ink}" stroke-width="2"/><line x1="${pl}" x2="${pl}" y1="${pt}" y2="${pt+ih}" stroke="${ink}" stroke-width="2"/>`;
+  s+=`<text x="${pl}" y="${H-24}" font-size="13" fill="${ink2}" data-tip="${esc(A.tip)}">← ${esc(A.lo)}</text><text x="${pl+iw}" y="${H-24}" font-size="13" fill="${ink2}" text-anchor="end" data-tip="${esc(A.tip)}">${esc(A.hi)} →</text>`;
+  s+=`<text x="${pl+iw/2}" y="${H-4}" font-size="14" font-weight="600" fill="${ink}" text-anchor="middle" data-tip="${esc(A.tip)}" style="cursor:help;text-decoration:underline dotted">${esc(A.n)}</text>`;
+  s+=`<text transform="translate(${pl-10} ${pt+ih}) rotate(-90)" font-size="13" fill="${ink2}" data-tip="${esc(B.tip)}">← ${esc(B.lo)}</text><text transform="translate(${pl-10} ${pt}) rotate(-90)" font-size="13" fill="${ink2}" text-anchor="end" data-tip="${esc(B.tip)}">${esc(B.hi)} →</text>`;
+  s+=`<text transform="translate(${pl-28} ${pt+ih/2}) rotate(-90)" font-size="14" font-weight="600" fill="${ink}" text-anchor="middle" data-tip="${esc(B.tip)}" style="cursor:help;text-decoration:underline dotted">${esc(B.n)}</text>`;
+  const all=shown(),pts=all.filter(p=>A.g(p)!=null&&B.g(p)!=null);
+  if(!all.length){s+=`<text x="${pl+iw/2}" y="${pt+ih/2}" text-anchor="middle" font-size="16" fill="${mut}">${esc(t("empty"))}</text>`;mapsvg.innerHTML=s;return}
+  const seen={};
+  const node=pts.map(p=>{let x=X(A.g(p)),y=Y(B.g(p));const k=Math.round(x/9)+","+Math.round(y/9),n=seen[k]=(seen[k]||0)+1;if(n>1){x+=(n%2?1:-1)*8*Math.ceil((n-1)/2);y+=6*(n-1)}return{p,x,y}});
+  const boxes=node.map(o=>{const r=sizeR(o.p,o.p.id===sel)+1;return{x0:o.x-r,y0:o.y-r,x1:o.x+r,y1:o.y+r,id:o.p.id}});
+  const lfs=sm?12:13.5,cw=lfs*.56,labels=[];
+  for(const o of [...node].sort((a,b)=>(b.p.id===sel)-(a.p.id===sel))){
+   const me=o.p.id===sel,txt=sm&&o.p.short.length>14?o.p.short.replace("Ombré Leather","Ombré L."):o.p.short,w=txt.length*cw*(me?1.08:1),h=lfs,r=sizeR(o.p,me)+2;
+   let pick=null;
+   for(const [dx,dy,an] of [[r+5,4,"start"],[-(r+5),4,"end"],[0,-(r+5),"middle"],[0,r+lfs+1,"middle"],[r+2,-(r+2),"start"],[r+2,r+lfs,"start"],[-(r+2),-(r+2),"end"],[-(r+2),r+lfs,"end"]]){
+    const tx=o.x+dx,ty=o.y+dy,x0=an==="start"?tx:an==="end"?tx-w:tx-w/2,b={x0:x0-2,y0:ty-h*.85,x1:x0+w+2,y1:ty+h*.25};
+    if(b.x0<pl+2||b.x1>pl+iw||b.y0<pt||b.y1>pt+ih-2)continue;
+    if(boxes.some(z=>z.id!==o.p.id&&z.x0<b.x1&&z.x1>b.x0&&z.y0<b.y1&&z.y1>b.y0))continue;
+    pick={tx,ty,an,b};break}
+   if(!pick&&me){const an=o.x>pl+iw*.6?"end":"start";pick={tx:o.x+(an==="end"?-(r+5):r+5),ty:o.y+4,an}}
+   if(pick){if(pick.b)boxes.push({...pick.b,id:"L"+o.p.id});labels.push({txt,me,id:o.p.id,...pick})}
+  }
+  for(const o of node.filter(o=>o.p.id!==sel).concat(node.filter(o=>o.p.id===sel))){
+   const me=o.p.id===sel,r=sizeR(o.p,me),f=FAM[o.p.family].shape,fc=css(`--f-${o.p.family}`),why=(X,p)=>{const r=pull(X,p);return r?` (${r})`:""},tip=`${o.p.name}${o.p.year&&!o.p.name.includes(o.p.year)?` (${o.p.year})`:""}\n${A.n}: ${word(A,A.g(o.p),o.p)}${why(A,o.p)}\n${B.n}: ${word(B,B.g(o.p),o.p)}${why(B,o.p)}`;
+   s+=`<g class="pt" data-id="${esc(o.p.id)}" data-tip="${esc(tip)}" tabindex="0" role="button" aria-label="${esc(o.p.name)}" style="cursor:pointer"><circle cx="${o.x}" cy="${o.y}" r="18" fill="transparent"/>`;
+   s+=shape(f,o.x,o.y,r,me?`fill="${fc}" stroke="${ink}" stroke-width="2.5" stroke-linejoin="round"`:`fill="${fc}" stroke="${bg}" stroke-width="1.5" stroke-linejoin="round"`)+`</g>`;
+  }
+  for(const l of labels)s+=`<text class="pt" data-id="${esc(l.id)}" style="cursor:pointer" x="${l.tx}" y="${l.ty}" font-size="${lfs}" font-weight="${l.me?700:500}" fill="${l.me?ink:ink2}" text-anchor="${l.an}" paint-order="stroke" stroke="${bg}" stroke-width="4" stroke-linejoin="round">${esc(l.txt)}</text>`;
+  mapsvg.innerHTML=s;
+ };
+ /* sillage: ranked dot plot of Fragrantica votes (real data), one row per shown perfume */
+ const drawSil=()=>{
+  const svg=$("silsvg"),W=svg.clientWidth,H=svg.clientHeight;if(!W||!H)return;
+  const S=dimAx(SIL()),ink=css("--ink"),ink2=css("--ink2"),mut=css("--mut"),bg=css("--bg"),line=css("--line");
+  const ok=shown().filter(cmOk).sort((a,b)=>S.g(b)-S.g(a)),few=shown().filter(p=>!cmOk(p));
+  /* same frame as the map: plot from pt to H-pb, axis title where the map's is */
+  const sm=$("m1").clientWidth<520,pt=8,pb=sm?44:48,base=H-pb,n=Math.max(1,ok.length+few.length),rh=Math.min(56,(base-pt)/n);
+  const lfs=W<340?12:13.5,lw=Math.min(150,W*.42),x0=lw+12,x1=W-36,X=v=>x0+(v-S.min)/(S.max-S.min)*(x1-x0);
+  svg.setAttribute("aria-label",S.n);
+  let s="";
+  /* Fragrantica's own answers on the axis: 1 intimate … 4 enormous */
+  for(let v=S.min;v<=S.max;v++)s+=`<line x1="${X(v)}" x2="${X(v)}" y1="${pt}" y2="${base}" stroke="${line}"/><text x="${X(v)}" y="${base+18}" font-size="${W<400?11:12.5}" fill="${ink2}" text-anchor="middle">${esc(S.levels[v-S.min])}</text>`;
+  s+=`<line x1="${x0}" x2="${x1}" y1="${base}" y2="${base}" stroke="${ink}" stroke-width="2"/>`;
+  s+=`<text x="${(x0+x1)/2}" y="${H-4}" font-size="14" font-weight="600" fill="${ink}" text-anchor="middle" data-tip="${esc(S.tip)}" style="cursor:help;text-decoration:underline dotted">${esc(S.n)}</text>`;
+  const rowY=i=>pt+(i+.5)*rh;
+  ok.forEach((p,i)=>{const y=rowY(i),me=p.id===sel,v=S.g(p),fc=css(`--f-${p.family}`);
+   s+=`<g class="pt" data-id="${esc(p.id)}" role="button" tabindex="0" style="cursor:pointer" data-tip="${esc(`${p.name}\n${S.n}: ${word(S,v,p)}`)}"><rect x="0" y="${y-rh/2}" width="${W}" height="${rh}" fill="transparent"/>`
+    +`<text x="${lw}" y="${y+4}" font-size="${lfs}" text-anchor="end" font-weight="${me?700:500}" fill="${me?ink:ink2}">${esc(p.short)}</text>`
+    +`<line x1="${x0}" x2="${X(v)}" y1="${y}" y2="${y}" stroke="${me?ink:mut}" stroke-width="${me?2:1.5}"/>`
+    +shape(FAM[p.family].shape,X(v),y,me?9:6.5,me?`fill="${fc}" stroke="${ink}" stroke-width="2.5" stroke-linejoin="round"`:`fill="${fc}" stroke="${bg}" stroke-width="1.5"`)
+    +`<text x="${X(v)+(me?14:11)}" y="${y+4}" font-size="12" fill="${me?ink:mut}" font-weight="${me?700:500}">${fmt1(v)}</text></g>`});
+  few.forEach((p,i)=>{const y=rowY(ok.length+i),me=p.id===sel;
+   s+=`<g class="pt" data-id="${esc(p.id)}" role="button" tabindex="0" style="cursor:pointer"><text x="${lw}" y="${y+4}" font-size="${lfs}" text-anchor="end" font-weight="${me?700:500}" fill="${mut}">${esc(p.short)}</text><text x="${x0+4}" y="${y+4}" font-size="12" fill="${mut}">${esc(t("cmMiss").toLowerCase())}</text></g>`});
+  svg.innerHTML=s;
+ };
+ const drawMap=()=>{for(const [id,a,b] of MAPS)drawOne($(id),dim(a),dim(b));drawSil()};
+ const roMap=new ResizeObserver(drawMap);for(const [id] of MAPS)roMap.observe($(id));roMap.observe($("silsvg"));
+
+ /* community votes (real data, Fragrantica) */
+ /* the season and time-of-day icons, drawn on a 16 × 16 grid */
+ const WIC={
+  spring:'<g fill="currentColor"><circle cx="8" cy="4.6" r="2.7"/><circle cx="11.4" cy="8" r="2.7"/><circle cx="8" cy="11.4" r="2.7"/><circle cx="4.6" cy="8" r="2.7"/></g><circle cx="8" cy="8" r="1.7" fill="var(--bg)"/>',
+  summer:'<circle cx="8" cy="8" r="3.2" fill="currentColor"/><path d="M8 1v2M8 13v2M1 8h2M13 8h2M3 3l1.4 1.4M11.6 11.6L13 13M3 13l1.4-1.4M11.6 4.4L13 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>',
+  autumn:'<path d="M8 1.5L9.6 4.6 12.8 3.6 11.9 6.9 14.6 8.2 11.6 9.8 12.2 12.6 8.8 11.6 8 14.5 7.2 11.6 3.8 12.6 4.4 9.8 1.4 8.2 4.1 6.9 3.2 3.6 6.4 4.6Z" fill="currentColor"/>',
+  winter:'<path d="M8 1.5v13M2.4 4.75l11.2 6.5M2.4 11.25l11.2-6.5M6.3 2.6L8 4.2 9.7 2.6M6.3 13.4L8 11.8 9.7 13.4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>',
+  day:'<circle cx="8" cy="8" r="3.2" fill="currentColor"/><path d="M8 1v2M8 13v2M1 8h2M13 8h2M3 3l1.4 1.4M11.6 11.6L13 13M3 13l1.4-1.4M11.6 4.4L13 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>',
+  night:'<path d="M10.4 1.8A6.4 6.4 0 1 0 14.2 10.6 5.2 5.2 0 0 1 10.4 1.8Z" fill="currentColor"/>'};
+ const wic=k=>`<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">${WIC[k]}</svg>`;
+ /* the card's Fragrantica votes: sillage and longevity, when it is worn (each column against the group's top), who it is for */
+ const community=p=>{
+  const c=p.community,M=D.community;if(!c||!M)return"";
+  const a=`<a href="${esc(c.url)}" target="_blank" rel="noopener">Fragrantica</a>`,ok=n=>n>=M.minVotes;
+  const row=(k,v,n)=>{const[lo,hi]=M.scales[{sil:"sillage",lon:"longevity"}[k]];return`<span class="tip" tabindex="0" data-tip="${esc(`${t(k+"Tip")}\n\n${t("cmVotes")(n)}`)}">${t(k)}</span><span class="bar" aria-hidden="true"><i style="width:${(v-lo)/(hi-lo)*100}%"></i></span><b>${fmt1(v)}<span style="color:var(--mut);font-weight:500">/${hi}</span></b>`};
+  let h=`<span class="cml">${t("cmLead")(a)}</span>`+(ok(Math.min(c.sillageVotes,c.longevityVotes))?row("sil",c.sillage,c.sillageVotes)+row("lon",c.longevity,c.longevityVotes):`<span class="cmf">${t("cmFewB")}</span>`);
+  const col=(k,lab,v,top)=>`<span class="wc" role="img" aria-label="${esc(`${lab}: ${t("cmVotes")(v)}`)}" data-tip="${esc(`${lab}: ${t("cmVotes")(v)}`)}"><span class="wb"><i style="height:${top?v/top*100:0}%"></i></span>${wic(k)}<small>${esc(lab)}</small></span>`;
+  const grp=(keys,labs,v)=>{const top=Math.max(...v);return`<span class="wg">${keys.map((k,i)=>col(k,labs[i],v[i],top)).join("")}</span>`};
+  const sv=p.seasons||[],dv=p.daypart||[];
+  if(ok(sv.reduce((x,y)=>x+y,0)))h+=`<div class="wn">${grp(["spring","summer","autumn","winter"],t("seasons"),sv)}${ok(dv[0]+dv[1])?grp(["day","night"],t("dayNight"),dv):""}</div>`;
+  const v=p.voted||[],n=v.reduce((x,y)=>x+y,0);
+  /* the side with more votes first, unisex always in the middle */
+  if(ok(n)){const g=t("lean"),cs=["--g-f","--g-u","--g-m"],pc=v.map(x=>Math.round(x/n*100)),ord=v[2]>v[0]?[2,1,0]:[0,1,2];
+   h+=`<span class="gb tip" tabindex="0" role="img" aria-label="${esc(ord.map(i=>`${pc[i]}% ${g[i]}`).join(", "))}" data-tip="${esc(t("votedTip")(ord.map(i=>`${pc[i]}% ${g[i]}`).join("\n"),n))}">${ord.map(i=>v[i]?`<i style="width:${v[i]/n*100}%;background:var(${cs[i]})"></i>`:"").join("")}</span><span class="gl">${ord.map(i=>`<span><i style="background:var(${cs[i]})"></i>${pc[i]}% ${esc(g[i])}</span>`).join("")}</span>`}
+  return`<div class="cm">${h}</div>`;
+ };
+ /* similar perfumes in this view: Fragrantica's "reminds me of" votes, most net agreement first; bar = share who agree */
+ const fillSim=()=>{
+  const p=byId(sel),near=(p.similar||[]).filter(([id])=>{const q=byId(id);return q&&inAud(q)}).slice(0,5);
+  $("sim").innerHTML=near.length?`<h3>${t("simH")} <span>${t("simS")(`<a href="${esc(p.community.url)}" target="_blank" rel="noopener">Fragrantica</a>`)}</span></h3>`+near.map(([id,up,down])=>{const q=byId(id);return`<div class="sr" data-sim="${esc(q.id)}" role="button" tabindex="0" aria-label="${esc(p.short)} vs ${esc(q.name)}" data-tip="${esc(t("simV")(up,down))}"><span class="nm">${glyph(FAM[q.family].shape,14,`var(--f-${q.family})`)}${esc(q.name)}</span><span class="bar" aria-hidden="true"><i style="width:${up/(up+down)*100}%"></i></span></div>`}).join(""):"";
+ };
+ const simGo=id=>{$("ra").value=sel;$("rb").value=id;drawCmp();$("cmpsec").scrollIntoView({behavior:"smooth",block:"start"})};
+ $("sim").addEventListener("click",e=>{const r=e.target.closest("[data-sim]");if(r)simGo(r.dataset.sim)});
+ $("sim").addEventListener("keydown",e=>{const r=e.target.closest("[data-sim]");if(r&&(e.key==="Enter"||e.key===" ")){e.preventDefault();simGo(r.dataset.sim)}});
+ /* detail */
+ /* Fragrantica's olfactory group in the page's language: "Woody Aromatic" is "Amadeirado aromático" */
+ const groupName=g=>{const w=g.split(" ").map(x=>L(D.groupWords[x])||x).join(" ");return w[0].toUpperCase()+w.slice(1)};
+ const detail=()=>{
+  const p=byId(sel),f=FAM[p.family];
+  $("dinfo").innerHTML=`<div class="meta">${[p.year,p.conc&&esc(p.conc)].filter(Boolean).map(x=>`<span>${x}</span>`).join("")}<span>${glyph(f.shape,14,`var(--f-${p.family})`)} <span class="tip" tabindex="0" data-tip="${esc(p.group?L(f.tip):`${L(f.tip)}\n\n${t("famGuessTip")}`)}">${esc(p.group?groupName(p.group):`${L(f.name)} (${t("famGuess")})`)}</span></span></div>
+  ${p.note?`<p class="pnote">${esc(L(p.note))}</p>`:""}`;
+  $("dinfo").insertAdjacentHTML("beforeend",community(p));
+  $("dnotes").innerHTML=p.flat?`<div style="grid-column:1/-1"><b>${t("notes")}</b><ul>${p.flat.map(n=>`<li>${noteTxt(n)}</li>`).join("")}</ul></div>`:[["top",p.top,0],["heart",p.heart,1],["base",p.base,2]].map(([k,list,i])=>{const [a,b]=[[0,.5],[.33,3],[1,8]][i],sc=h=>Math.sqrt(h/8)*100,col=["--s1","--s3","--s2"][i];return`<div><b class="tip" tabindex="0" data-evo="${i}" data-tip="${esc(t("keys")[i][1])}">${t(k)}</b><span class="lw">${t("win")[i]}</span><span class="tk" aria-hidden="true"><i style="left:${sc(a)}%;width:${sc(b)-sc(a)}%;background:var(${col})"></i></span><ul>${list.map(n=>`<li>${noteTxt(n)}</li>`).join("")}</ul></div>`}).join("");
+ };
+ const fillPk=()=>{$("rnp").textContent=byId(sel).name;if($("rpp").open)fillPq()};
+ const fillPq=()=>{$("rgp").innerHTML=msList($("rqp").value,(p,w)=>`<button type="button" class="rpo${p.id===sel?" on":""}" data-id="${esc(p.id)}"${p.id===sel?' aria-current="true"':""}>${msBody(p,w)}</button>`)};
+ $("rqp").addEventListener("input",fillPq);
+ $("rpp").addEventListener("toggle",()=>{if($("rpp").open){fillPq();if(matchMedia("(pointer:fine)").matches)$("rqp").focus()}});
+ $("rgp").addEventListener("click",e=>{const b=e.target.closest("[data-id]");if(!b)return;$("rpp").open=false;$("rqp").value="";pick(b.dataset.id)});
+ const pick=id=>{sel=id;if(!on.has(id)){on.add(id);syncMs();save();fillRs()}fillPk();drawMap();detail();drawTime();fillSim();$("ra").value=id;drawCmp();gloss($("dinfo"))};
+ document.addEventListener("click",e=>{const g=e.target.closest(".pt");if(g)pick(g.dataset.id)});
+ document.addEventListener("keydown",e=>{const g=e.target.closest&&e.target.closest(".pt");if(g&&(e.key==="Enter"||e.key===" ")){e.preventDefault();pick(g.dataset.id)}});
+
+ /* timeline: items in lanes above a ruler, eras as brackets below it */
+ const tsv=$("timesvg");
+ const drawTime=()=>{
+  const W=tsv.clientWidth;if(!W)return;
+  const items=shown().filter(q=>q.year).sort((a,b)=>a.year-b.year),ink=css("--ink"),ink2=css("--ink2"),mut=css("--mut"),axis=css("--axis"),bg=css("--bg");
+  if(!items.length){tsv.parentElement.style.height="60px";tsv.innerHTML=`<text x="0" y="30" font-size="15" fill="${mut}">${esc(t("empty"))}</text>`;return}
+  const p=6,iw=W-2*p,ymin=Math.min(...items.map(q=>q.year)),brk=ymin<1982,y0=brk?ymin:Math.min(ymin-3,1985),y1=2028;
+  const X=y=>brk?(y<1985?p+(y-y0)/(1985-y0)*.08*iw:p+.1*iw+(y-1985)/(y1-1985)*.9*iw):p+(y-y0)/(y1-y0)*iw;
+  const sm=W<560,fs=sm?12:13.5,cw=fs*.57,step=40,ends=[],place=[];
+  for(const q of items){const lab=sm&&q.short.length>14?q.short.replace("Ombré Leather","Ombré L."):q.short,w=lab.length*cw*(q.id===sel?1.08:1)+36,x=X(q.year),x0=Math.min(Math.max(p,x-6),W-p-w);
+   let ln=ends.findIndex(e=>e<x0-10);if(ln<0){ln=ends.length;ends.push(0)}ends[ln]=x0+w;place.push({q,lab,x,x0,ln})}
+  const lanes=ends.length,mid=lanes*step+18,H=mid+64;
+  tsv.parentElement.style.height=H+"px";
+  let s=`<line x1="${p}" x2="${W-p}" y1="${mid}" y2="${mid}" stroke="${ink}" stroke-width="2"/>`;
+  for(const d of [1990,2000,2010,2020])if(d>y0)s+=`<line x1="${X(d)}" x2="${X(d)}" y1="${mid}" y2="${mid+6}" stroke="${ink}" stroke-width="1.5"/><text x="${X(d)}" y="${mid+20}" font-size="12" fill="${mut}" text-anchor="middle">${d}</text>`;
+  if(brk)s+=`<rect x="${p+.085*iw}" y="${mid-6}" width="${.012*iw}" height="12" fill="${bg}"/><text x="${p+.091*iw}" y="${mid+4}" font-size="13" fill="${mut}" text-anchor="middle">≈</text>`;
+  D.eras.forEach(e=>{const a=X(Math.max(e.from,y0))+2,b=X(Math.min(e.to,y1))-2;if(b-a<10)return;const nm=L(e[aud].name);
+   s+=`<path d="M${a} ${mid+32}v6H${b}v-6" fill="none" stroke="${axis}" stroke-width="1.5"/>`;
+   if(b-a>nm.length*6.4+4)s+=`<text x="${(a+b)/2}" y="${mid+54}" font-size="12" fill="${ink2}" text-anchor="middle" data-tip="${esc(L(e.text))}" style="cursor:help">${esc(nm)}</text>`});
+  /* stems first, so every label and marker sits on top of them */
+  const ly=o=>mid-(o.ln+1)*step+14,fx=[...place.filter(o=>o.q.id!==sel),...place.filter(o=>o.q.id===sel)];
+  for(const o of fx){const me=o.q.id===sel;s+=`<line x1="${o.x}" x2="${o.x}" y1="${ly(o)+4}" y2="${mid}" stroke="${me?ink:axis}" stroke-width="${me?1.5:1}"/>`}
+  for(const o of fx){const me=o.q.id===sel;
+   s+=`<g class="pt" data-id="${esc(o.q.id)}" data-tip="${esc(o.q.name)} (${o.q.year})" tabindex="0" role="button" aria-label="${esc(o.q.name)}, ${o.q.year}" style="cursor:pointer">`;
+   s+=shape(FAM[o.q.family].shape,o.x,mid,me?7:5.5,`fill="${css(`--f-${o.q.family}`)}" stroke-linejoin="round" ${me?`stroke="${ink}" stroke-width="2"`:`stroke="${bg}" stroke-width="1.5"`}`);
+   s+=`<text x="${o.x0}" y="${ly(o)}" font-size="${fs}" font-weight="${me?700:500}" fill="${me?ink:ink2}" paint-order="stroke" stroke="${bg}" stroke-width="5">${esc(o.lab)} <tspan fill="${mut}" font-weight="500" font-size="12">${o.q.year}</tspan></text></g>`}
+  tsv.innerHTML=s;
+ };
+ const roTime=new ResizeObserver(drawTime);roTime.observe(tsv);
+
+ /* evaporation curves, drawn in the tooltip of the card's top / heart / base headers, with that layer (hi) in front */
+ evoSvg=(W,H,hi)=>{
+  const pl=4,pr=4,pt=8,pb=22,iw=W-pl-pr,ih=H-pt-pb,Tm=8,X=h=>pl+h/Tm*iw,Y=v=>pt+ih-v*ih,ink=css("--ink"),mut=css("--mut"),line=css("--line"),bg=css("--bg");
+  /* absolute intensity: every layer is strongest when sprayed and only fades, at its own pace */
+  const TH=.1,Lc=[{f:h=>Math.exp(-h/.2),c:css("--s1"),d:""},{f:h=>.8*Math.exp(-h/1.5),c:css("--s3"),d:"7 4"},{f:h=>.6*Math.exp(-h/3.9),c:css("--s2"),d:"2 4"}];
+  let s="";for(let h=0;h<=Tm;h+=2)s+=`<line x1="${X(h)}" x2="${X(h)}" y1="${pt}" y2="${pt+ih}" stroke="${line}"/><text x="${X(h)}" y="${H-6}" font-size="11" fill="${mut}" text-anchor="${h===0?"start":h===Tm?"end":"middle"}">${h} ${t("hours")}</text>`;
+  s+=`<line x1="${pl}" x2="${pl+iw}" y1="${pt+ih}" y2="${pt+ih}" stroke="${ink}" stroke-width="2"/><text x="${pl+iw}" y="${pt+10}" font-size="11" fill="${mut}" text-anchor="end">↑ ${t("inten")}</text>`;
+  s+=`<line x1="${pl}" x2="${pl+iw}" y1="${Y(TH)}" y2="${Y(TH)}" stroke="${mut}" stroke-width="1" stroke-dasharray="1 4"/><text x="${X(.7)}" y="${Y(TH)-6}" font-size="11" fill="${mut}" paint-order="stroke" stroke="${bg}" stroke-width="4">${t("thr")}</text>`;
+  const order=[0,1,2].filter(i=>i!==hi).concat(hi);
+  for(const i of order){const l=Lc[i],on=i===hi;let d="";for(let k=0;k<=160;k++){const h=k/160*Tm;d+=(k?"L":"M")+X(h).toFixed(1)+" "+Y(l.f(h)).toFixed(1)}
+   s+=`<path d="${d}" fill="none" stroke="${l.c}" stroke-width="${on?3:2}" stroke-opacity="${on?1:.35}" stroke-dasharray="${l.d}" stroke-linecap="round"/>`}
+  return`<svg width="${W}" height="${H}" aria-hidden="true">${s}</svg>`;
+ };
+
+ /* side-by-side: one spoke per family, in D.families' order (a ring of families that go together), from the top. A family's strength is the
+    strongest of the perfume's accords that belong to it (each accord's family is in D.accords). */
+ const famStr=p=>{const o={};for(const[a,v]of Object.entries(p.accords)){const k=D.accords[a]?.family;if(k&&v>(o[k]?.v||0))o[k]={v,a}}return o};
+ const famAcc=(p,k)=>Object.entries(p.accords).filter(([a])=>D.accords[a]?.family===k).map(([a,v])=>`${L(D.accords[a].name)} ${fmt1(v)}`).join(", ");
+ const ACC_N={};for(const p of P)for(const a in p.accords)ACC_N[a]=(ACC_N[a]||0)+1;
+ const famMembers=k=>Object.keys(D.accords).filter(a=>D.accords[a].family===k).sort((a,b)=>ACC_N[b]-ACC_N[a]).slice(0,8).map(a=>L(D.accords[a].name).toLowerCase()).join(", ");
+ const rad=$("radsvg");
+ const drawCmp=()=>{
+  if($("ra").value&&$("ra").value===$("rb").value)$("rb").value=fewest()||"";
+  rsLab();const A=byId($("ra").value),B=byId($("rb").value);if(!A||!B)return;
+  const acc=Object.entries(FAM).map(([key,f])=>({key,...f})),n=acc.length,sa=famStr(A),sb=famStr(B);
+  const c1=css("--s1"),c2=css("--s2"),ink=css("--ink"),mut=css("--mut"),line=css("--line"),bg=css("--bg"),ink2=css("--ink2");
+  const W=rad.clientWidth,H=rad.clientHeight;if(!W)return;
+  const sm=W<440,fs=sm?12:14,iw=sm?16:19,lw=Math.max(...acc.map(a=>L(a.name).length))*fs*.56+iw+5,cx=W/2,cy=H/2,R=Math.max(80,Math.min((W-2*(lw+16)-24)/2,(H-2*(fs+iw+15)-24)/2));
+  const P2=(i,v)=>{const ang=-Math.PI/2+i*2*Math.PI/n;return[cx+Math.cos(ang)*R*v/10,cy+Math.sin(ang)*R*v/10]};
+  let s="";
+  for(const k of [2.5,5,7.5,10])s+=`<polygon points="${acc.map((_,i)=>P2(i,k).join(",")).join(" ")}" fill="none" stroke="${k===10?mut:line}" stroke-width="${k===10?1.2:1}"/>`;
+  /* the family's icon just past the spoke's end, its name beyond: sideways on the sides, above or below at top and bottom */
+  acc.forEach((a,i)=>{const[x,y]=P2(i,10),ux=(x-cx)/R,uy=(y-cy)/R,an=Math.abs(ux)<.15?"middle":ux>0?"start":"end";
+   const ix=x+ux*(11+iw/2),iy=y+uy*(11+iw/2),lx=an==="middle"?x:ix+Math.sign(ux)*(iw/2+5),ly=an==="middle"?(uy<0?iy-iw/2-5:iy+iw/2+5+fs*.75):iy+fs*.35;
+   s+=`<line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="${line}"/>${shape(a.shape,ix,iy,iw/3,`fill="var(--f-${a.key})"`)}<text x="${lx}" y="${ly}" font-size="${fs}" fill="${ink}" text-anchor="${an}" data-tip="${esc(`${L(a.tip)}\n\n${t("cmFam")(famMembers(a.key))}`)}" style="cursor:help;text-decoration:underline dotted">${esc(L(a.name))}</text>`});
+  const poly=(p,c,d)=>`<polygon points="${acc.map((a,i)=>P2(i,famStr(p)[a.key]?.v||0).join(",")).join(" ")}" fill="${c}" fill-opacity=".13" stroke="${c}" stroke-width="2.5" stroke-dasharray="${d}" stroke-linejoin="round"/>`;
+  s+=poly(B,c2,"6 4")+poly(A,c1,"");
+  acc.forEach((a,i)=>{const vb=sb[a.key]?.v||0,[x,y]=P2(i,vb);s+=`<rect x="${x-5.5}" y="${y-5.5}" width="11" height="11" transform="rotate(45 ${x} ${y})" fill="${c2}" stroke="${bg}" stroke-width="1.5" data-tip="${esc(B.short)}\n${esc(L(a.name))}: ${esc(word({lo:t('lo'),hi:t('hi'),mid:t('some')},vb))}${vb?`\n${esc(famAcc(B,a.key))}`:""}"/>`});
+  acc.forEach((a,i)=>{const va=sa[a.key]?.v||0,[x,y]=P2(i,va);s+=`<circle cx="${x}" cy="${y}" r="4" fill="${c1}" stroke="${bg}" stroke-width="1.5" data-tip="${esc(A.short)}\n${esc(L(a.name))}: ${esc(word({lo:t('lo'),hi:t('hi'),mid:t('some')},va))}${va?`\n${esc(famAcc(A,a.key))}`:""}"/>`});
+  rad.innerHTML=s;rad.setAttribute("aria-label",`${A.name} vs ${B.name}`);
+ };
+ const roRad=new ResizeObserver(drawCmp);roRad.observe(rad);
+
+
+
+ const refresh=()=>{if(on.size&&!on.has(sel))sel=shown()[0].id;save();syncMs();fillPk();fillLegend();drawMap();detail();drawTime();fillSim();gloss(document.body)};
+ applyText();refresh();drawCmp();
+ const mo=new MutationObserver(()=>{drawMap();drawTime();drawCmp()});mo.observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]});
+}
+}
+</script>
+</body>
+</html>
