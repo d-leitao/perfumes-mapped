@@ -1,0 +1,10 @@
+{
+  "name": "perfume-map",
+  "private": true,
+  "description": "An interactive atlas of men's perfumes: pick perfumes and axes and see where they sit. Portuguese and English.",
+  "type": "module",
+  "scripts": {
+    "test": "node --test",
+    "start": "python3 -m http.server 8000"
+  }
+}

@@ -1,1 +1,4 @@
+data/raw/
+archive/
+node_modules/
 .DS_Store

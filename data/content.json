@@ -1,0 +1,2562 @@
+{
+  "defaults": {
+    "him": {
+      "selected": [
+        "507",
+        "410",
+        "3508",
+        "52002",
+        "3747",
+        "18471",
+        "11784",
+        "50239",
+        "31445",
+        "68415"
+      ],
+      "focus": "3508",
+      "compareA": "3508",
+      "compareB": "3747"
+    },
+    "her": {
+      "selected": [
+        "75668",
+        "611",
+        "485",
+        "210",
+        "707",
+        "1733",
+        "14982",
+        "704",
+        "25324",
+        "33519",
+        "253",
+        "218"
+      ],
+      "focus": "75668",
+      "compareA": "75668",
+      "compareB": "14982"
+    }
+  },
+  "dims": [
+    {
+      "key": "temp",
+      "name": {
+        "pt": "Temperatura",
+        "en": "Temperature"
+      },
+      "lo": {
+        "pt": "Fresco e herbáceo",
+        "en": "Fresh and herbal"
+      },
+      "hi": {
+        "pt": "Quente e doce",
+        "en": "Warm and sweet"
+      },
+      "tip": {
+        "pt": "Fresco e herbáceo = ervas, especiarias frescas como pimenta e cardamomo, citrinos, madeiras, notas verdes. Quente e doce = notas doces, baunilha, fruta, pó-de-arroz.",
+        "en": "Fresh and herbal = herbs, cool spices such as pepper and cardamom, citrus, woods, green notes. Warm and sweet = sweet notes, vanilla, fruit, powdery notes."
+      }
+    },
+    {
+      "key": "sillage",
+      "community": "sillage",
+      "levels": [
+        {
+          "pt": "íntimo",
+          "en": "intimate"
+        },
+        {
+          "pt": "moderado",
+          "en": "moderate"
+        },
+        {
+          "pt": "forte",
+          "en": "strong"
+        },
+        {
+          "pt": "enorme",
+          "en": "enormous"
+        }
+      ],
+      "name": {
+        "pt": "Sillage",
+        "en": "Sillage"
+      },
+      "lo": {
+        "pt": "Discreto",
+        "en": "Discreet"
+      },
+      "hi": {
+        "pt": "Deixa rasto",
+        "en": "Leaves a trail"
+      },
+      "tip": {
+        "pt": "O rasto que o perfume deixa no ar à tua volta. Média dos votos no Fragrantica (um site de fãs de perfume), de 1 (íntimo) a 4 (enorme); só aparecem perfumes com pelo menos 100 votos.",
+        "en": "The trail the perfume leaves in the air around you. Average of votes on Fragrantica (a perfume fan site), from 1 (intimate) to 4 (enormous); only perfumes with at least 100 votes appear."
+      }
+    },
+    {
+      "key": "depth",
+      "name": {
+        "pt": "Profundidade",
+        "en": "Depth"
+      },
+      "lo": {
+        "pt": "Leve e frutado",
+        "en": "Light and fruity"
+      },
+      "hi": {
+        "pt": "Profundo e amadeirado",
+        "en": "Deep and woody"
+      },
+      "tip": {
+        "pt": "Leve e frutado = citrinos, fruta, flores brancas e outras flores. Profundo e amadeirado = especiarias quentes, âmbar, madeiras.",
+        "en": "Light and fruity = citrus, fruit, white and other flowers. Deep and woody = warm spices, amber, woods."
+      }
+    }
+  ],
+  "accords": {
+    "Champagne": {
+      "name": {
+        "pt": "Champanhe",
+        "en": "Champagne"
+      }
+    },
+    "Pear": {
+      "name": {
+        "pt": "Pera",
+        "en": "Pear"
+      }
+    },
+    "alcohol": {
+      "name": {
+        "pt": "Álcool",
+        "en": "Alcohol"
+      }
+    },
+    "aldehydic": {
+      "name": {
+        "pt": "Aldeídico",
+        "en": "Aldehydic"
+      },
+      "tip": {
+        "pt": "Aldeídos: moléculas com cheiro a sabão, cera e roupa passada a ferro. Dão brilho, como no Chanel N.º 5.",
+        "en": "Aldehydes: molecules that smell of soap, wax and hot ironing. They add sparkle, as in Chanel No. 5."
+      }
+    },
+    "almond": {
+      "name": {
+        "pt": "Amêndoa",
+        "en": "Almond"
+      }
+    },
+    "amber": {
+      "name": {
+        "pt": "Âmbar",
+        "en": "Amber"
+      },
+      "tip": {
+        "pt": "Não é a pedra: mistura de baunilha e resinas. Quente e doce.",
+        "en": "Not the stone: a blend of vanilla and resins. Warm and sweet."
+      }
+    },
+    "animalic": {
+      "name": {
+        "pt": "Animal",
+        "en": "Animalic"
+      },
+      "tip": {
+        "pt": "Pele, almíscar e couro. Quente e um pouco sujo.",
+        "en": "Skin, musk and leather. Warm and a little dirty."
+      }
+    },
+    "anis": {
+      "name": {
+        "pt": "Anis",
+        "en": "Anise"
+      }
+    },
+    "aquatic": {
+      "name": {
+        "pt": "Aquático",
+        "en": "Aquatic"
+      },
+      "tip": {
+        "pt": "Cheiro a mar e ar limpo, feito em laboratório.",
+        "en": "The smell of sea and clean air, made in a lab."
+      }
+    },
+    "aromatic": {
+      "name": {
+        "pt": "Aromático",
+        "en": "Aromatic"
+      },
+      "tip": {
+        "pt": "Ervas: lavanda, alecrim, salva, tomilho.",
+        "en": "Herbs: lavender, rosemary, sage, thyme."
+      }
+    },
+    "asphault": {
+      "name": {
+        "pt": "Asfalto",
+        "en": "Asphalt"
+      }
+    },
+    "balsamic": {
+      "name": {
+        "pt": "Balsâmico",
+        "en": "Balsamic"
+      },
+      "tip": {
+        "pt": "Resinas de árvore como o benjoim: quentes, doces e um pouco fumadas.",
+        "en": "Tree resins such as benzoin: warm, sweet and slightly smoky."
+      }
+    },
+    "beeswax": {
+      "name": {
+        "pt": "Cera de abelha",
+        "en": "Beeswax"
+      }
+    },
+    "bitter": {
+      "name": {
+        "pt": "Amargo",
+        "en": "Bitter"
+      }
+    },
+    "brown scotch tape": {
+      "name": {
+        "pt": "Fita-cola castanha",
+        "en": "Brown packing tape"
+      }
+    },
+    "cacao": {
+      "name": {
+        "pt": "Cacau",
+        "en": "Cacao"
+      }
+    },
+    "camphor": {
+      "name": {
+        "pt": "Cânfora",
+        "en": "Camphor"
+      },
+      "tip": {
+        "pt": "Frio e medicinal, como um bálsamo para a constipação.",
+        "en": "Cold and medicinal, like a chest rub."
+      }
+    },
+    "cannabis": {
+      "name": {
+        "pt": "Canábis",
+        "en": "Cannabis"
+      }
+    },
+    "caramel": {
+      "name": {
+        "pt": "Caramelo",
+        "en": "Caramel"
+      }
+    },
+    "cherry": {
+      "name": {
+        "pt": "Cereja",
+        "en": "Cherry"
+      }
+    },
+    "chocolate": {
+      "name": {
+        "pt": "Chocolate",
+        "en": "Chocolate"
+      }
+    },
+    "cinnamon": {
+      "name": {
+        "pt": "Canela",
+        "en": "Cinnamon"
+      }
+    },
+    "citrus": {
+      "name": {
+        "pt": "Cítrico",
+        "en": "Citrus"
+      },
+      "tip": {
+        "pt": "Limão, laranja, toranja, bergamota. Abre o perfume e desaparece cedo.",
+        "en": "Lemon, orange, grapefruit, bergamot. Opens the perfume and fades early."
+      }
+    },
+    "clay": {
+      "name": {
+        "pt": "Argila",
+        "en": "Clay"
+      }
+    },
+    "coca-cola": {
+      "name": {
+        "pt": "Coca-Cola",
+        "en": "Coca-Cola"
+      }
+    },
+    "coconut": {
+      "name": {
+        "pt": "Coco",
+        "en": "Coconut"
+      }
+    },
+    "coffee": {
+      "name": {
+        "pt": "Café",
+        "en": "Coffee"
+      }
+    },
+    "conifer": {
+      "name": {
+        "pt": "Coníferas",
+        "en": "Conifer"
+      },
+      "tip": {
+        "pt": "Agulhas de pinheiro, abeto e cipreste.",
+        "en": "Pine, fir and cypress needles."
+      }
+    },
+    "earthy": {
+      "name": {
+        "pt": "Terroso",
+        "en": "Earthy"
+      },
+      "tip": {
+        "pt": "Terra molhada, raízes, cogumelos.",
+        "en": "Wet soil, roots, mushrooms."
+      }
+    },
+    "floral": {
+      "name": {
+        "pt": "Floral",
+        "en": "Floral"
+      }
+    },
+    "foresty": {
+      "name": {
+        "pt": "Floresta",
+        "en": "Forest"
+      }
+    },
+    "fresh": {
+      "name": {
+        "pt": "Fresco",
+        "en": "Fresh"
+      },
+      "tip": {
+        "pt": "Limpo, leve e arejado.",
+        "en": "Clean, light and airy."
+      }
+    },
+    "fresh spicy": {
+      "name": {
+        "pt": "Especiado fresco",
+        "en": "Fresh spicy"
+      },
+      "tip": {
+        "pt": "Especiarias frescas: pimenta, cardamomo, gengibre.",
+        "en": "Cool spices: pepper, cardamom, ginger."
+      }
+    },
+    "fruity": {
+      "name": {
+        "pt": "Frutado",
+        "en": "Fruity"
+      }
+    },
+    "gasoline": {
+      "name": {
+        "pt": "Gasolina",
+        "en": "Gasoline"
+      }
+    },
+    "gourmand": {
+      "name": {
+        "pt": "Gourmand",
+        "en": "Gourmand"
+      },
+      "tip": {
+        "pt": "Cheira a sobremesa: baunilha, caramelo, chocolate.",
+        "en": "Smells like dessert: vanilla, caramel, chocolate."
+      }
+    },
+    "green": {
+      "name": {
+        "pt": "Verde",
+        "en": "Green"
+      },
+      "tip": {
+        "pt": "Folhas, caules e erva cortada.",
+        "en": "Leaves, stems and cut grass."
+      }
+    },
+    "herbal": {
+      "name": {
+        "pt": "Herbáceo",
+        "en": "Herbal"
+      },
+      "tip": {
+        "pt": "Ervas frescas e secas, como num jardim de ervas.",
+        "en": "Fresh and dried herbs, as in a herb garden."
+      }
+    },
+    "honey": {
+      "name": {
+        "pt": "Mel",
+        "en": "Honey"
+      }
+    },
+    "industrial glue": {
+      "name": {
+        "pt": "Cola industrial",
+        "en": "Industrial glue"
+      }
+    },
+    "iris": {
+      "name": {
+        "pt": "Íris",
+        "en": "Iris"
+      },
+      "tip": {
+        "pt": "Raiz de íris: empoada, a batom e a pó-de-arroz.",
+        "en": "Iris root: powdery, like lipstick and face powder."
+      }
+    },
+    "lactonic": {
+      "name": {
+        "pt": "Lactónico",
+        "en": "Lactonic"
+      },
+      "tip": {
+        "pt": "Leitoso e cremoso, como pele de pêssego ou leite de coco.",
+        "en": "Milky and creamy, like peach skin or coconut milk."
+      }
+    },
+    "lavender": {
+      "name": {
+        "pt": "Lavanda",
+        "en": "Lavender"
+      }
+    },
+    "leather": {
+      "name": {
+        "pt": "Couro",
+        "en": "Leather"
+      }
+    },
+    "marine": {
+      "name": {
+        "pt": "Marinho",
+        "en": "Marine"
+      },
+      "tip": {
+        "pt": "Cheiro a mar e a sal.",
+        "en": "The smell of sea and salt."
+      }
+    },
+    "metallic": {
+      "name": {
+        "pt": "Metálico",
+        "en": "Metallic"
+      }
+    },
+    "milky": {
+      "name": {
+        "pt": "Leitoso",
+        "en": "Milky"
+      }
+    },
+    "mineral": {
+      "name": {
+        "pt": "Mineral",
+        "en": "Mineral"
+      },
+      "tip": {
+        "pt": "Pedra molhada e sílex.",
+        "en": "Wet stone and flint."
+      }
+    },
+    "mossy": {
+      "name": {
+        "pt": "Musgoso",
+        "en": "Mossy"
+      },
+      "tip": {
+        "pt": "Musgo de carvalho: chão de floresta húmido. A base dos chipres.",
+        "en": "Oakmoss: damp forest floor. The base of chypres."
+      }
+    },
+    "musky": {
+      "name": {
+        "pt": "Almiscarado",
+        "en": "Musky"
+      },
+      "tip": {
+        "pt": "Pele limpa e roupa acabada de lavar.",
+        "en": "Clean skin and fresh laundry."
+      }
+    },
+    "nutty": {
+      "name": {
+        "pt": "Frutos secos",
+        "en": "Nutty"
+      }
+    },
+    "oily": {
+      "name": {
+        "pt": "Oleoso",
+        "en": "Oily"
+      }
+    },
+    "oud": {
+      "name": {
+        "pt": "Oud",
+        "en": "Oud"
+      },
+      "tip": {
+        "pt": "Madeira de uma árvore asiática infetada por um fungo. Escura, fumada e animal.",
+        "en": "Wood of an Asian tree infected by a fungus. Dark, smoky and animalic."
+      }
+    },
+    "ozonic": {
+      "name": {
+        "pt": "Ozónico",
+        "en": "Ozonic"
+      },
+      "tip": {
+        "pt": "Ar fresco depois da chuva, feito em laboratório.",
+        "en": "Fresh air after rain, made in a lab."
+      }
+    },
+    "paper": {
+      "name": {
+        "pt": "Papel",
+        "en": "Paper"
+      }
+    },
+    "patchouli": {
+      "name": {
+        "pt": "Patchouli",
+        "en": "Patchouli"
+      },
+      "tip": {
+        "pt": "Folha asiática com cheiro a terra húmida e cave. Escura e terrosa.",
+        "en": "An Asian leaf that smells of damp soil and cellar. Dark and earthy."
+      }
+    },
+    "plastic": {
+      "name": {
+        "pt": "Plástico",
+        "en": "Plastic"
+      }
+    },
+    "powdery": {
+      "name": {
+        "pt": "Empoado",
+        "en": "Powdery"
+      },
+      "tip": {
+        "pt": "Pó-de-arroz: macio e seco, como a íris e a violeta.",
+        "en": "Face powder: soft and dry, like iris and violet."
+      }
+    },
+    "rose": {
+      "name": {
+        "pt": "Rosa",
+        "en": "Rose"
+      }
+    },
+    "rubber": {
+      "name": {
+        "pt": "Borracha",
+        "en": "Rubber"
+      }
+    },
+    "rum": {
+      "name": {
+        "pt": "Rum",
+        "en": "Rum"
+      }
+    },
+    "sake": {
+      "name": {
+        "pt": "Saké",
+        "en": "Sake"
+      }
+    },
+    "salty": {
+      "name": {
+        "pt": "Salgado",
+        "en": "Salty"
+      }
+    },
+    "sand": {
+      "name": {
+        "pt": "Areia",
+        "en": "Sand"
+      }
+    },
+    "savory": {
+      "name": {
+        "pt": "Saboroso",
+        "en": "Savory"
+      },
+      "tip": {
+        "pt": "Cheiro de comida salgada, como especiarias de cozinha.",
+        "en": "The smell of savoury food, like cooking spices."
+      }
+    },
+    "smoky": {
+      "name": {
+        "pt": "Fumado",
+        "en": "Smoky"
+      }
+    },
+    "soapy": {
+      "name": {
+        "pt": "Sabonete",
+        "en": "Soapy"
+      }
+    },
+    "soft spicy": {
+      "name": {
+        "pt": "Especiado suave",
+        "en": "Soft spicy"
+      },
+      "tip": {
+        "pt": "Especiarias macias: noz-moscada, açafrão.",
+        "en": "Gentle spices: nutmeg, saffron."
+      }
+    },
+    "sour": {
+      "name": {
+        "pt": "Ácido",
+        "en": "Sour"
+      }
+    },
+    "spice": {
+      "name": {
+        "pt": "Especiarias",
+        "en": "Spice"
+      }
+    },
+    "sweet": {
+      "name": {
+        "pt": "Doce",
+        "en": "Sweet"
+      }
+    },
+    "tennis ball": {
+      "name": {
+        "pt": "Bola de ténis",
+        "en": "Tennis ball"
+      }
+    },
+    "terpenic": {
+      "name": {
+        "pt": "Terpénico",
+        "en": "Terpenic"
+      },
+      "tip": {
+        "pt": "Resinoso e a pinho, como terebintina.",
+        "en": "Resinous and piney, like turpentine."
+      }
+    },
+    "tobacco": {
+      "name": {
+        "pt": "Tabaco",
+        "en": "Tobacco"
+      }
+    },
+    "tropical": {
+      "name": {
+        "pt": "Tropical",
+        "en": "Tropical"
+      }
+    },
+    "tuberose": {
+      "name": {
+        "pt": "Tuberosa",
+        "en": "Tuberose"
+      }
+    },
+    "vanilla": {
+      "name": {
+        "pt": "Baunilha",
+        "en": "Vanilla"
+      }
+    },
+    "varnish": {
+      "name": {
+        "pt": "Verniz",
+        "en": "Varnish"
+      }
+    },
+    "vinyl": {
+      "name": {
+        "pt": "Vinil",
+        "en": "Vinyl"
+      }
+    },
+    "violet": {
+      "name": {
+        "pt": "Violeta",
+        "en": "Violet"
+      }
+    },
+    "vodka": {
+      "name": {
+        "pt": "Vodka",
+        "en": "Vodka"
+      }
+    },
+    "warm spicy": {
+      "name": {
+        "pt": "Especiado quente",
+        "en": "Warm spicy"
+      },
+      "tip": {
+        "pt": "Especiarias quentes: canela, cravinho, noz-moscada. Cheiro de Natal.",
+        "en": "Warm spices: cinnamon, clove, nutmeg. The smell of Christmas."
+      }
+    },
+    "whiskey": {
+      "name": {
+        "pt": "Uísque",
+        "en": "Whiskey"
+      }
+    },
+    "white floral": {
+      "name": {
+        "pt": "Floral branco",
+        "en": "White floral"
+      },
+      "tip": {
+        "pt": "Jasmim, tuberosa, flor de laranjeira: cremosos e intensos.",
+        "en": "Jasmine, tuberose, orange blossom: creamy and heady."
+      }
+    },
+    "wine": {
+      "name": {
+        "pt": "Vinho",
+        "en": "Wine"
+      }
+    },
+    "woody": {
+      "name": {
+        "pt": "Amadeirado",
+        "en": "Woody"
+      }
+    },
+    "yellow floral": {
+      "name": {
+        "pt": "Floral amarelo",
+        "en": "Yellow floral"
+      },
+      "tip": {
+        "pt": "Ylang-ylang e mimosa: solares, cremosos e um pouco frutados.",
+        "en": "Ylang-ylang and mimosa: sunny, creamy and slightly fruity."
+      }
+    }
+  },
+  "families": {
+    "or": {
+      "shape": "moon",
+      "name": {
+        "pt": "Oriental",
+        "en": "Oriental"
+      },
+      "tip": {
+        "pt": "Quente e doce: resinas de âmbar, baunilha, especiarias e incenso. O Fragrantica ainda lhe chama oriental; a perfumaria hoje diz âmbar.",
+        "en": "Warm and sweet: amber resins, vanilla, spices and incense. Fragrantica still calls it oriental; perfumers now say amber."
+      }
+    },
+    "fl": {
+      "shape": "flower",
+      "name": {
+        "pt": "Floral",
+        "en": "Floral"
+      },
+      "tip": {
+        "pt": "Flores à frente: rosa, jasmim, flor de laranjeira, nardo. Inclui o pó-de-arroz da íris e da violeta. O maior grupo da perfumaria feminina.",
+        "en": "Flowers up front: rose, jasmine, orange blossom, tuberose. Includes the powdery side of iris and violet. The largest group in women's perfumery."
+      }
+    },
+    "wd": {
+      "shape": "tree",
+      "name": {
+        "pt": "Amadeirado",
+        "en": "Woody"
+      },
+      "tip": {
+        "pt": "Madeiras: cedro (cheiro a lápis), sândalo (madeira cremosa), vetiver (raiz com cheiro a terra), incenso.",
+        "en": "Woods: cedar (pencil shavings), sandalwood (creamy wood), vetiver (a root that smells of earth), incense."
+      }
+    },
+    "ar": {
+      "shape": "leaf",
+      "name": {
+        "pt": "Aromático",
+        "en": "Aromatic"
+      },
+      "tip": {
+        "pt": "Ervas à frente: lavanda, alecrim, salva. Inclui a fougère (lavanda, fava tonka e musgo: o cheiro de barbearia) e os aquáticos dos anos 90.",
+        "en": "Herbs up front: lavender, rosemary, sage. Includes the fougère (lavender, tonka and moss: the barbershop smell) and the aquatics of the 90s."
+      }
+    },
+    "ch": {
+      "shape": "acorn",
+      "name": {
+        "pt": "Chipre",
+        "en": "Chypre"
+      },
+      "tip": {
+        "pt": "Bergamota por cima, musgo de carvalho e patchouli por baixo. Elegante e um pouco amargo. O nome vem do Chypre de Coty, de 1917.",
+        "en": "Bergamot on top, oakmoss and patchouli underneath. Elegant and slightly bitter. Named after Coty's Chypre of 1917."
+      }
+    },
+    "ct": {
+      "shape": "citrus",
+      "name": {
+        "pt": "Cítrico",
+        "en": "Citrus"
+      },
+      "tip": {
+        "pt": "Limão, laranja e bergamota (o cheiro do chá Earl Grey) à frente. O estilo mais antigo, o da água-de-colónia. Leve e dura pouco.",
+        "en": "Lemon, orange and bergamot (the smell of Earl Grey tea) up front. The oldest style, that of eau de cologne. Light and short-lived."
+      }
+    },
+    "lt": {
+      "shape": "hide",
+      "name": {
+        "pt": "Couro",
+        "en": "Leather"
+      },
+      "tip": {
+        "pt": "Cheiro a couro, como um casaco ou um sofá de pele. Escuro, fumado, seco e quente.",
+        "en": "The smell of leather, like a jacket or a leather sofa. Dark, smoky, dry and warm."
+      }
+    }
+  },
+  "eras": [
+    {
+      "from": 1900,
+      "to": 1985,
+      "him": {
+        "name": {
+          "pt": "Clássicos",
+          "en": "Classics"
+        },
+        "text": {
+          "pt": "Colónias cítricas e fougères de barbearia: lavanda, musgo, couro.",
+          "en": "Citrus colognes and barbershop fougères: lavender, moss, leather."
+        }
+      },
+      "her": {
+        "name": {
+          "pt": "Clássicos",
+          "en": "Classics"
+        },
+        "text": {
+          "pt": "Florais aldeídicos e chipres: rosa, jasmim, pó-de-arroz, musgo de carvalho.",
+          "en": "Aldehydic florals and chypres: rose, jasmine, powder, oakmoss."
+        }
+      }
+    },
+    {
+      "from": 1985,
+      "to": 2000,
+      "him": {
+        "name": {
+          "pt": "Aquáticos",
+          "en": "Aquatics"
+        },
+        "text": {
+          "pt": "A era do limpo: notas marinhas sintéticas, ozono, frescura de duche.",
+          "en": "The clean era: synthetic marine notes, ozone, shower freshness."
+        }
+      },
+      "her": {
+        "name": {
+          "pt": "Opulentos, depois limpos",
+          "en": "Big, then clean"
+        },
+        "text": {
+          "pt": "Orientais e florais enormes nos anos 80; nos 90, florais transparentes e notas aquáticas.",
+          "en": "Huge orientals and florals in the 80s; in the 90s, sheer florals and watery notes."
+        }
+      }
+    },
+    {
+      "from": 2000,
+      "to": 2010,
+      "him": {
+        "name": {
+          "pt": "Amadeirados e doces",
+          "en": "Woods and sweets"
+        },
+        "text": {
+          "pt": "Amadeirados aromáticos de centro comercial e os primeiros doces especiados.",
+          "en": "Mall-store aromatic woods and the first sweet, spicy hits."
+        }
+      },
+      "her": {
+        "name": {
+          "pt": "Frutados e gourmand",
+          "en": "Fruity and gourmand"
+        },
+        "text": {
+          "pt": "Florais frutados e os primeiros perfumes gourmand: praliné, algodão-doce, frutos vermelhos.",
+          "en": "Fruity florals and the first gourmands: praline, candyfloss, red berries."
+        }
+      }
+    },
+    {
+      "from": 2010,
+      "to": 2020,
+      "him": {
+        "name": {
+          "pt": "Blue / ambroxan",
+          "en": "Blue / ambroxan"
+        },
+        "text": {
+          "pt": "Fresco-doce sintético e muito projetado; ambroxan em todo o lado.",
+          "en": "Synthetic fresh-sweet that projects hard; ambroxan everywhere."
+        }
+      },
+      "her": {
+        "name": {
+          "pt": "Florais doces",
+          "en": "Sweet florals"
+        },
+        "text": {
+          "pt": "Flores com caramelo, baunilha e patchouli; muito doce e muito projetado.",
+          "en": "Flowers with caramel, vanilla and patchouli; very sweet, projects hard."
+        }
+      }
+    },
+    {
+      "from": 2020,
+      "to": 2030,
+      "him": {
+        "name": {
+          "pt": "Nicho",
+          "en": "Niche"
+        },
+        "text": {
+          "pt": "Couro, madeiras escuras e fumo; perfumaria mais densa e cara.",
+          "en": "Leather, dark woods and smoke; denser, pricier perfumery."
+        }
+      },
+      "her": {
+        "name": {
+          "pt": "Nicho",
+          "en": "Niche"
+        },
+        "text": {
+          "pt": "Açafrão, madeiras ambaradas e almíscar; perfumaria mais densa e cara.",
+          "en": "Saffron, ambery woods and musk; denser, pricier perfumery."
+        }
+      }
+    }
+  ],
+  "notes": {
+    "bergamot": {
+      "pt": "Bergamota",
+      "en": "Bergamot",
+      "def": {
+        "pt": "Citrino amargo italiano. É o cheiro do chá Earl Grey.",
+        "en": "Bitter Italian citrus. It's the smell of Earl Grey tea."
+      },
+      "same": [
+        "Calabrian bergamot"
+      ]
+    },
+    "lemon": {
+      "pt": "Limão",
+      "en": "Lemon"
+    },
+    "orange": {
+      "pt": "Laranja",
+      "en": "Orange"
+    },
+    "sweet_orange": {
+      "pt": "Laranja doce",
+      "en": "Sweet orange"
+    },
+    "grapefruit": {
+      "pt": "Toranja",
+      "en": "Grapefruit"
+    },
+    "mandarin": {
+      "pt": "Mandarina",
+      "en": "Mandarin",
+      "same": [
+        "Mandarin Orange"
+      ],
+      "def": {
+        "pt": "Citrino doce e suave, mais redondo que a laranja.",
+        "en": "A sweet, soft citrus, rounder than orange."
+      }
+    },
+    "tangerine": {
+      "pt": "Tangerina",
+      "en": "Tangerine"
+    },
+    "blood_mandarin": {
+      "pt": "Tangerina sanguínea",
+      "en": "Blood mandarin"
+    },
+    "neroli": {
+      "pt": "Neroli",
+      "en": "Neroli",
+      "def": {
+        "pt": "Óleo da flor de laranjeira. Fresco e floral, como água de flor de laranjeira.",
+        "en": "Oil from orange blossom. Fresh and floral, like orange-blossom water."
+      }
+    },
+    "petitgrain": {
+      "pt": "Petitgrain",
+      "en": "Petitgrain",
+      "def": {
+        "pt": "Óleo das folhas da laranjeira. Cheira a casca de laranja verde, um pouco amarga.",
+        "en": "Oil from orange-tree leaves. Smells like green, slightly bitter orange peel."
+      }
+    },
+    "mint": {
+      "pt": "Menta",
+      "en": "Mint"
+    },
+    "lavender": {
+      "pt": "Lavanda",
+      "en": "Lavender",
+      "def": {
+        "pt": "Planta da Provença. Fresca, a ervas e limpa; a base das fougères.",
+        "en": "A plant from Provence. Fresh, herbal and clean; the core of fougères."
+      }
+    },
+    "rosemary": {
+      "pt": "Alecrim",
+      "en": "Rosemary"
+    },
+    "coriander": {
+      "pt": "Coentro",
+      "en": "Coriander",
+      "def": {
+        "pt": "Semente de coentro: especiaria fresca, picante e quase cítrica.",
+        "en": "Coriander seed: a fresh, peppery, almost citrusy spice."
+      }
+    },
+    "sage": {
+      "pt": "Salva",
+      "en": "Sage",
+      "def": {
+        "pt": "Erva aromática mediterrânica. Herbal, seca, um pouco amarga e limpa.",
+        "en": "Mediterranean herb. Herbal, dry, a little bitter and clean."
+      }
+    },
+    "anise": {
+      "pt": "Anis",
+      "en": "Anise",
+      "def": {
+        "pt": "Cheiro de erva-doce ou alcaçuz. Doce e fresco ao mesmo tempo.",
+        "en": "Smells like fennel or liquorice. Sweet and fresh at once."
+      }
+    },
+    "artemisia": {
+      "pt": "Artemísia",
+      "en": "Artemisia",
+      "def": {
+        "pt": "Erva parente do absinto. Verde e amarga.",
+        "en": "A herb related to absinthe. Green and bitter."
+      }
+    },
+    "verbena": {
+      "pt": "Verbena",
+      "en": "Verbena",
+      "def": {
+        "pt": "Erva com cheiro a limão, mais verde e suave que o fruto.",
+        "en": "A herb that smells of lemon, greener and softer than the fruit."
+      }
+    },
+    "marine": {
+      "pt": "Notas marinhas",
+      "en": "Marine notes",
+      "def": {
+        "pt": "Cheiro a mar feito em laboratório: sal, ar e água.",
+        "en": "A lab-made sea smell: salt, air and water."
+      }
+    },
+    "cranberry": {
+      "pt": "Arando",
+      "en": "Cranberry"
+    },
+    "apple": {
+      "pt": "Maçã",
+      "en": "Apple"
+    },
+    "cardamom": {
+      "pt": "Cardamomo",
+      "en": "Cardamom",
+      "def": {
+        "pt": "Especiaria fresca, quase mentolada, sem ser cítrica.",
+        "en": "A cool, almost minty spice that isn't citrusy."
+      }
+    },
+    "fir": {
+      "pt": "Abeto",
+      "en": "Fir",
+      "def": {
+        "pt": "Parente do pinheiro, a árvore de Natal clássica. Cheira a agulhas e resina, mais suave e adocicado que o pinheiro.",
+        "en": "A relative of pine, the classic Christmas tree. Smells of needles and resin, softer and sweeter than pine."
+      }
+    },
+    "pink_pepper": {
+      "pt": "Pimenta rosa",
+      "en": "Pink pepper",
+      "def": {
+        "pt": "Não é pimenta: são bagas de uma árvore. Frescas, picantes e um pouco a rosa.",
+        "en": "Not a pepper: berries from a tree. Fresh, peppery and slightly rosy."
+      }
+    },
+    "pepper": {
+      "pt": "Pimenta",
+      "en": "Pepper"
+    },
+    "sichuan_pepper": {
+      "pt": "Pimenta de Sichuan",
+      "en": "Sichuan pepper",
+      "def": {
+        "pt": "Pimenta chinesa com cheiro cítrico, quase a toranja. Picante e fresca.",
+        "en": "Chinese pepper with a citrusy, almost grapefruit smell. Spicy and fresh."
+      }
+    },
+    "cinnamon": {
+      "pt": "Canela",
+      "en": "Cinnamon"
+    },
+    "cumin": {
+      "pt": "Cominho",
+      "en": "Cumin",
+      "def": {
+        "pt": "Especiaria quente e intensa, um pouco a suor. Em dose pequena aquece a pele.",
+        "en": "A warm, intense spice, slightly sweaty. In small doses it warms the skin."
+      }
+    },
+    "ginger": {
+      "pt": "Gengibre",
+      "en": "Ginger"
+    },
+    "nutmeg": {
+      "pt": "Noz-moscada",
+      "en": "Nutmeg"
+    },
+    "bay_leaf": {
+      "pt": "Folha de louro",
+      "en": "Bay leaf"
+    },
+    "juniper": {
+      "pt": "Zimbro",
+      "en": "Juniper",
+      "def": {
+        "pt": "A baga que dá sabor ao gin. Entre pinheiro e pimenta.",
+        "en": "The berry that flavours gin. Between pine and pepper."
+      },
+      "same": [
+        "Juniper Berries"
+      ]
+    },
+    "geranium": {
+      "pt": "Gerânio",
+      "en": "Geranium",
+      "def": {
+        "pt": "Flor com cheiro a rosa misturado com menta. Muito usada nos perfumes de barbearia.",
+        "en": "A flower that smells of rose mixed with mint. Common in barbershop scents."
+      }
+    },
+    "jasmine": {
+      "pt": "Jasmim",
+      "en": "Jasmine",
+      "def": {
+        "pt": "Flor branca de cheiro intenso, doce e um pouco animal.",
+        "en": "An intensely scented white flower, sweet and slightly animalic."
+      }
+    },
+    "jasmine_sambac": {
+      "pt": "Jasmim sambac",
+      "en": "Jasmine sambac",
+      "def": {
+        "pt": "O jasmim do chá de jasmim. Mais intenso e frutado que o jasmim comum.",
+        "en": "The jasmine in jasmine tea. Stronger and fruitier than common jasmine."
+      }
+    },
+    "rose": {
+      "pt": "Rosa",
+      "en": "Rose",
+      "def": {
+        "pt": "A flor mais usada em perfumaria. Pode ser fresca e verde ou rica e a mel.",
+        "en": "The most used flower in perfumery. Can be fresh and green or rich and honeyed."
+      }
+    },
+    "pomarose": {
+      "pt": "Pomarose",
+      "en": "Pomarose",
+      "def": {
+        "pt": "Ingrediente de laboratório com cheiro a rosa e maçã.",
+        "en": "A lab-made ingredient that smells of rose and apple."
+      }
+    },
+    "orange_blossom": {
+      "pt": "Flor de laranjeira",
+      "en": "Orange blossom",
+      "def": {
+        "pt": "A flor branca da laranjeira. Doce e um pouco a mel; mais doce que o neroli.",
+        "en": "The white flower of the orange tree. Sweet and slightly honeyed; sweeter than neroli."
+      }
+    },
+    "cotton_flower": {
+      "pt": "Flor de algodão",
+      "en": "Cotton flower"
+    },
+    "green_notes": {
+      "pt": "Notas verdes",
+      "en": "Green notes",
+      "def": {
+        "pt": "Cheiro a folhas e erva cortada, sem dizer quais.",
+        "en": "The smell of leaves and cut grass, unnamed."
+      }
+    },
+    "iris": {
+      "pt": "Íris",
+      "en": "Iris",
+      "def": {
+        "pt": "Raiz da íris, não a flor. Cheiro a pó de arroz ou batom.",
+        "en": "Iris root, not the flower. Smells like face powder or lipstick."
+      },
+      "same": [
+        "Orris Root",
+        "Orris"
+      ]
+    },
+    "elemi": {
+      "pt": "Elemi",
+      "en": "Elemi",
+      "def": {
+        "pt": "Resina de árvore (seiva endurecida) com cheiro a limão e pimenta.",
+        "en": "Tree resin (hardened sap) that smells of lemon and pepper."
+      }
+    },
+    "flint": {
+      "pt": "Sílex",
+      "en": "Flint",
+      "def": {
+        "pt": "Cheiro de pedra acabada de partir ou de faísca. Seco e frio.",
+        "en": "The smell of freshly broken stone or a spark. Dry and cold."
+      }
+    },
+    "leather": {
+      "pt": "Couro",
+      "en": "Leather",
+      "def": {
+        "pt": "Couro feito de fumo e resinas, como a bétula e o estoraque. Seco, fumado e animal.",
+        "en": "Leather made from smoke and resins such as birch and styrax. Dry, smoky and animalic."
+      }
+    },
+    "musk": {
+      "pt": "Almíscar",
+      "en": "Musk",
+      "def": {
+        "pt": "Cheiro suave a pele limpa e quente. Dá corpo e dura muito.",
+        "en": "A soft smell of clean, warm skin. Adds body and lasts long."
+      }
+    },
+    "white_musk": {
+      "pt": "Almíscar branco",
+      "en": "White musk",
+      "def": {
+        "pt": "Almíscar muito limpo, cheiro a roupa acabada de lavar.",
+        "en": "A very clean musk, the smell of fresh laundry."
+      }
+    },
+    "amber": {
+      "pt": "Âmbar",
+      "en": "Amber",
+      "def": {
+        "pt": "Não é a pedra: mistura de baunilha e resinas (seivas de árvore). Quente e doce.",
+        "en": "Not the stone: a blend of vanilla and resins (tree saps). Warm and sweet."
+      }
+    },
+    "ambergris": {
+      "pt": "Âmbar-cinzento",
+      "en": "Ambergris",
+      "def": {
+        "pt": "Originalmente vinha dos cachalotes; hoje é de laboratório. Salgado, como pele depois da praia.",
+        "en": "Originally from sperm whales; now lab-made. Salty, like skin after the beach."
+      }
+    },
+    "ambroxan": {
+      "pt": "Ambroxan",
+      "en": "Ambroxan",
+      "def": {
+        "pt": "Versão de laboratório do âmbar-cinzento. Salgado e amadeirado, nota-se de longe; está em muitos perfumes recentes.",
+        "en": "Lab-made version of ambergris. Salty and woody, noticeable from afar; in many recent perfumes."
+      }
+    },
+    "cedar": {
+      "pt": "Cedro",
+      "en": "Cedar",
+      "def": {
+        "pt": "Madeira seca, cheiro a lápis afiado. Limpa e direita.",
+        "en": "A dry wood that smells of pencil shavings. Clean and straight."
+      },
+      "same": [
+        "Cedarwood"
+      ]
+    },
+    "sandalwood": {
+      "pt": "Sândalo",
+      "en": "Sandalwood",
+      "def": {
+        "pt": "Madeira indiana cremosa. Suave e duradoura.",
+        "en": "A creamy Indian wood. Smooth and long-lasting."
+      }
+    },
+    "vetiver": {
+      "pt": "Vetiver",
+      "en": "Vetiver",
+      "def": {
+        "pt": "Raiz de uma erva tropical. Terrosa, fumada e um pouco amarga, como terra húmida.",
+        "en": "Root of a tropical grass. Earthy, smoky and slightly bitter, like damp soil."
+      },
+      "same": [
+        "Haitian Vetiver"
+      ]
+    },
+    "oakmoss": {
+      "pt": "Musgo de carvalho",
+      "en": "Oakmoss",
+      "def": {
+        "pt": "Líquen que cresce nos carvalhos. Terra húmida e sombra; a base dos chipres.",
+        "en": "A lichen that grows on oaks. Damp earth and shade; the base of chypres."
+      }
+    },
+    "patchouli": {
+      "pt": "Patchouli",
+      "en": "Patchouli",
+      "def": {
+        "pt": "Folha seca de uma planta asiática. Terrosa, escura, um pouco doce.",
+        "en": "Dried leaf of an Asian plant. Earthy, dark, slightly sweet."
+      }
+    },
+    "tobacco": {
+      "pt": "Tabaco",
+      "en": "Tobacco",
+      "def": {
+        "pt": "Folha de tabaco seca, não o fumo. Doce, a mel e a feno.",
+        "en": "Dried tobacco leaf, not the smoke. Sweet, honeyed and hay-like."
+      }
+    },
+    "tonka": {
+      "pt": "Fava tonka",
+      "en": "Tonka bean",
+      "def": {
+        "pt": "Fava sul-americana com cheiro a baunilha, amêndoa e feno.",
+        "en": "A South American bean that smells of vanilla, almond and hay."
+      }
+    },
+    "vanilla": {
+      "pt": "Baunilha",
+      "en": "Vanilla",
+      "same": [
+        "Vanille"
+      ],
+      "def": {
+        "pt": "Vagem de uma orquídea. Doce, cremosa e quente.",
+        "en": "The pod of an orchid. Sweet, creamy and warm."
+      }
+    },
+    "benzoin": {
+      "pt": "Benjoim",
+      "en": "Benzoin",
+      "def": {
+        "pt": "Resina de árvore com cheiro a baunilha e caramelo. Quente e suave.",
+        "en": "A tree resin that smells of vanilla and caramel. Warm and soft."
+      }
+    },
+    "labdanum": {
+      "pt": "Labdanum",
+      "en": "Labdanum",
+      "def": {
+        "pt": "Resina (seiva endurecida) da esteva. Escura, quente, a lembrar couro.",
+        "en": "Resin (hardened sap) of the rockrose shrub. Dark and warm, leather-like."
+      }
+    },
+    "incense": {
+      "pt": "Incenso",
+      "en": "Incense",
+      "def": {
+        "pt": "Resinas queimadas, como numa igreja. Fumado, seco e frio.",
+        "en": "Burnt resins, like in a church. Smoky, dry and cool."
+      },
+      "same": [
+        "Olibanum",
+        "Frankincense"
+      ]
+    },
+    "guaiac": {
+      "pt": "Guaiaco",
+      "en": "Guaiac wood",
+      "def": {
+        "pt": "Madeira com cheiro a fogueira, ligeiramente doce.",
+        "en": "A wood that smells of campfire, slightly sweet."
+      }
+    },
+    "woods": {
+      "pt": "Madeiras",
+      "en": "Woods"
+    },
+    "akigalawood": {
+      "pt": "Akigalawood",
+      "en": "Akigalawood",
+      "def": {
+        "pt": "Ingrediente feito a partir do patchouli. Madeira seca com pimenta.",
+        "en": "An ingredient made from patchouli. Dry wood with pepper."
+      }
+    },
+    "cactus": {
+      "pt": "Cato",
+      "en": "Cactus"
+    },
+    "persimmon": {
+      "pt": "Dióspiro",
+      "en": "Persimmon"
+    },
+    "rosewood": {
+      "pt": "Pau-rosa",
+      "en": "Rosewood",
+      "def": {
+        "pt": "Madeira brasileira com cheiro floral, quase a rosa. Suave e limpa.",
+        "en": "A Brazilian wood with a floral, almost rosy smell. Soft and clean."
+      },
+      "same": [
+        "Brazilian Rosewood"
+      ]
+    },
+    "lily_of_valley": {
+      "pt": "Lírio-do-vale",
+      "en": "Lily of the valley",
+      "def": {
+        "pt": "Flor branca pequena, em forma de sino. Cheiro fresco, verde e limpo, a sabonete.",
+        "en": "Small white bell-shaped flower. Fresh, green and clean, soap-like."
+      }
+    },
+    "pineapple": {
+      "pt": "Ananás",
+      "en": "Pineapple"
+    },
+    "white_moss": {
+      "pt": "Musgo branco",
+      "en": "White moss",
+      "def": {
+        "pt": "Musgo mais leve e limpo, sem o lado húmido.",
+        "en": "A lighter, cleaner moss, without the damp side."
+      }
+    },
+    "lime": {
+      "pt": "Lima",
+      "en": "Lime"
+    },
+    "dried_fruits": {
+      "pt": "Frutos secos",
+      "en": "Dried fruits"
+    },
+    "basil": {
+      "pt": "Manjericão",
+      "en": "Basil"
+    },
+    "clary_sage": {
+      "pt": "Salva-esclareia",
+      "en": "Clary sage",
+      "def": {
+        "pt": "Variedade de salva mais doce. Cheira a ervas e um pouco a chá.",
+        "en": "A sweeter kind of sage. Smells of herbs and a little of tea."
+      }
+    },
+    "caraway": {
+      "pt": "Alcaravia",
+      "en": "Caraway",
+      "def": {
+        "pt": "Semente parecida com o cominho, a lembrar pão de centeio. Picante e quente.",
+        "en": "A cumin-like seed that recalls rye bread. Spicy and warm."
+      }
+    },
+    "sea_notes": {
+      "pt": "Notas marinhas",
+      "en": "Sea notes",
+      "def": {
+        "pt": "Cheiro a mar feito em laboratório: sal, ar e água.",
+        "en": "A lab-made sea smell: salt, air and water."
+      }
+    },
+    "ylang_ylang": {
+      "pt": "Ylang-ylang",
+      "en": "Ylang-ylang",
+      "def": {
+        "pt": "Flor amarela tropical. Floral rico e cremoso, um pouco a banana.",
+        "en": "A yellow tropical flower. Rich, creamy floral, slightly banana-like."
+      }
+    },
+    "violet": {
+      "pt": "Violeta",
+      "en": "Violet",
+      "def": {
+        "pt": "Flor pequena e roxa. Doce e empoada, a rebuçado de violeta.",
+        "en": "A small purple flower. Sweet and powdery, like violet candy."
+      }
+    },
+    "peach": {
+      "pt": "Pêssego",
+      "en": "Peach"
+    },
+    "tuberose": {
+      "pt": "Tuberosa",
+      "en": "Tuberose",
+      "def": {
+        "pt": "Flor branca muito intensa. Cremosa e doce; das flores mais fortes da perfumaria.",
+        "en": "A very intense white flower. Creamy and sweet; one of the strongest flowers in perfumery."
+      }
+    },
+    "black_currant": {
+      "pt": "Groselha-preta",
+      "en": "Blackcurrant",
+      "def": {
+        "pt": "Fruto escuro, ácido e um pouco verde. Também se chama cassis.",
+        "en": "A dark, tart, slightly green berry. Also called cassis."
+      },
+      "same": [
+        "Cassis"
+      ]
+    },
+    "freesia": {
+      "pt": "Frésia",
+      "en": "Freesia",
+      "def": {
+        "pt": "Flor de cheiro leve, fresco e um pouco a pimenta. Dá um floral limpo.",
+        "en": "A flower with a light, fresh, slightly peppery smell. Gives a clean floral."
+      }
+    },
+    "pear": {
+      "pt": "Pera",
+      "en": "Pear"
+    },
+    "peony": {
+      "pt": "Peónia",
+      "en": "Peony",
+      "def": {
+        "pt": "Flor grande e cor-de-rosa. Fresca, como uma rosa leve, um pouco frutada.",
+        "en": "A large pink flower. Fresh, like a light rose, slightly fruity."
+      }
+    },
+    "woody_notes": {
+      "pt": "Notas amadeiradas",
+      "en": "Woody notes",
+      "def": {
+        "pt": "Madeiras sem nome: o perfumista não diz quais. Secas e quentes.",
+        "en": "Unnamed woods: the perfumer doesn't say which. Dry and warm."
+      },
+      "same": [
+        "Woodsy Notes"
+      ]
+    },
+    "heliotrope": {
+      "pt": "Heliotrópio",
+      "en": "Heliotrope",
+      "def": {
+        "pt": "Flor roxa com cheiro a amêndoa, baunilha e pó-de-arroz.",
+        "en": "A purple flower that smells of almond, vanilla and face powder."
+      }
+    },
+    "saffron": {
+      "pt": "Açafrão",
+      "en": "Saffron",
+      "def": {
+        "pt": "Especiaria cara, tirada de uma flor. Quente, a couro e um pouco metálica.",
+        "en": "A pricey spice taken from a flower. Warm, leathery and slightly metallic."
+      }
+    },
+    "agarwood_oud": {
+      "pt": "Oud",
+      "en": "Oud (agarwood)",
+      "def": {
+        "pt": "Madeira de uma árvore asiática infetada por um fungo. Escura, fumada e animal; muito cara.",
+        "en": "Wood of an Asian tree infected by a fungus. Dark, smoky and animalic; very expensive."
+      }
+    },
+    "gardenia": {
+      "pt": "Gardénia",
+      "en": "Gardenia",
+      "def": {
+        "pt": "Flor branca cremosa, parecida com o jasmim e a tuberosa, um pouco verde.",
+        "en": "A creamy white flower, close to jasmine and tuberose, slightly green."
+      }
+    },
+    "raspberry": {
+      "pt": "Framboesa",
+      "en": "Raspberry"
+    },
+    "magnolia": {
+      "pt": "Magnólia",
+      "en": "Magnolia",
+      "def": {
+        "pt": "Flor branca grande. Floral fresco, um pouco a limão.",
+        "en": "A large white flower. Fresh floral with a hint of lemon."
+      }
+    },
+    "black_pepper": {
+      "pt": "Pimenta-preta",
+      "en": "Black pepper"
+    },
+    "carnation": {
+      "pt": "Cravo",
+      "en": "Carnation",
+      "def": {
+        "pt": "A flor, não a especiaria. Picante, a cravinho.",
+        "en": "The flower, not the spice. Spicy, like cloves."
+      }
+    },
+    "aldehydes": {
+      "pt": "Aldeídos",
+      "en": "Aldehydes",
+      "def": {
+        "pt": "Moléculas de laboratório com cheiro a sabão, cera e roupa passada a ferro. Dão brilho ao perfume; o Chanel N.º 5 tornou-as famosas.",
+        "en": "Lab molecules that smell of soap, wax and hot ironing. They make a perfume sparkle; Chanel No. 5 made them famous."
+      }
+    },
+    "plum": {
+      "pt": "Ameixa",
+      "en": "Plum"
+    },
+    "caramel": {
+      "pt": "Caramelo",
+      "en": "Caramel"
+    },
+    "coconut": {
+      "pt": "Coco",
+      "en": "Coconut"
+    },
+    "virginia_cedar": {
+      "pt": "Cedro-da-virgínia",
+      "en": "Virginia cedar",
+      "def": {
+        "pt": "Cedro americano. Seco, a lápis acabado de afiar.",
+        "en": "American cedar. Dry, like a freshly sharpened pencil."
+      }
+    },
+    "honey": {
+      "pt": "Mel",
+      "en": "Honey",
+      "def": {
+        "pt": "Doce e quente, às vezes um pouco animal.",
+        "en": "Sweet and warm, sometimes slightly animalic."
+      }
+    },
+    "orchid": {
+      "pt": "Orquídea",
+      "en": "Orchid",
+      "def": {
+        "pt": "Quase não cheira na natureza: aqui é a ideia de um floral doce e cremoso, feita em laboratório.",
+        "en": "Barely smells in nature: here it's a lab-made idea of a sweet, creamy floral."
+      }
+    },
+    "lily": {
+      "pt": "Lírio",
+      "en": "Lily",
+      "def": {
+        "pt": "Flor branca grande. Floral intenso e fresco, um pouco picante.",
+        "en": "A large white flower. Intense, fresh floral with a spicy edge."
+      }
+    },
+    "violet_leaf": {
+      "pt": "Folha de violeta",
+      "en": "Violet leaf",
+      "def": {
+        "pt": "Verde e aguada, a pepino e terra molhada. Nada a ver com a flor.",
+        "en": "Green and watery, like cucumber and wet soil. Nothing like the flower."
+      }
+    },
+    "cashmeran": {
+      "pt": "Cashmeran",
+      "en": "Cashmeran",
+      "def": {
+        "pt": "Molécula de laboratório. Macia, a madeira, almíscar e pó, como uma camisola de lã.",
+        "en": "A lab molecule. Soft, woody, musky and powdery, like a wool sweater."
+      }
+    },
+    "citruses": {
+      "pt": "Citrinos",
+      "en": "Citrus",
+      "def": {
+        "pt": "Limão, laranja e outros citrinos, sem dizer quais.",
+        "en": "Lemon, orange and other citrus, unnamed."
+      }
+    },
+    "bulgarian_rose": {
+      "pt": "Rosa da Bulgária",
+      "en": "Bulgarian rose",
+      "def": {
+        "pt": "Rosa damascena do Vale das Rosas, na Bulgária. Rica, doce e a mel.",
+        "en": "Damask rose from Bulgaria's Rose Valley. Rich, sweet and honeyed."
+      }
+    },
+    "almond": {
+      "pt": "Amêndoa",
+      "en": "Almond",
+      "def": {
+        "pt": "Amêndoa amarga, como o maçapão. Doce, um pouco a cereja.",
+        "en": "Bitter almond, like marzipan. Sweet, with a hint of cherry."
+      }
+    },
+    "osmanthus": {
+      "pt": "Osmanto",
+      "en": "Osmanthus",
+      "def": {
+        "pt": "Flor chinesa com cheiro a alperce e couro suave.",
+        "en": "A Chinese flower that smells of apricot and soft leather."
+      }
+    },
+    "moss": {
+      "pt": "Musgo",
+      "en": "Moss",
+      "def": {
+        "pt": "Cheiro de bosque húmido: terra, sombra, um pouco amargo.",
+        "en": "The smell of a damp forest: earth, shade, slightly bitter."
+      }
+    },
+    "cypress": {
+      "pt": "Cipreste",
+      "en": "Cypress",
+      "def": {
+        "pt": "Árvore de agulhas. Resinosa, verde e seca.",
+        "en": "A needle-leaved tree. Resinous, green and dry."
+      }
+    },
+    "cashmere_wood": {
+      "pt": "Madeira de caxemira",
+      "en": "Cashmere wood",
+      "def": {
+        "pt": "Não é uma árvore: é um acorde de laboratório, macio, a madeira e almíscar.",
+        "en": "Not a real tree: a lab-made accord, soft, woody and musky."
+      }
+    },
+    "coffee": {
+      "pt": "Café",
+      "en": "Coffee"
+    },
+    "galbanum": {
+      "pt": "Gálbano",
+      "en": "Galbanum",
+      "def": {
+        "pt": "Resina de uma planta persa. Verde intenso e amargo, a ervilha crua e folhas esmagadas.",
+        "en": "Resin from a Persian plant. Intensely green and bitter, like raw peas and crushed leaves."
+      }
+    },
+    "rum": {
+      "pt": "Rum",
+      "en": "Rum"
+    },
+    "bitter_orange": {
+      "pt": "Laranja amarga",
+      "en": "Bitter orange",
+      "def": {
+        "pt": "A laranja de Sevilha, a das compotas. Mais seca e amarga que a laranja doce.",
+        "en": "Seville orange, the marmalade one. Drier and more bitter than sweet orange."
+      }
+    },
+    "amberwood": {
+      "pt": "Madeira ambarada",
+      "en": "Amberwood",
+      "def": {
+        "pt": "Molécula de laboratório, da família do Ambroxan. Madeira seca e âmbar; forte e duradoura.",
+        "en": "A lab molecule in the Ambroxan family. Dry wood and amber; strong and long-lasting."
+      }
+    },
+    "mimosa": {
+      "pt": "Mimosa",
+      "en": "Mimosa",
+      "def": {
+        "pt": "Flor amarela em bolinhas. Empoada, a mel e a amêndoa.",
+        "en": "Yellow pom-pom flowers. Powdery, honeyed and almond-like."
+      }
+    },
+    "praline": {
+      "pt": "Praliné",
+      "en": "Praline",
+      "def": {
+        "pt": "Açúcar caramelizado com frutos secos. Doce e tostado.",
+        "en": "Caramelised sugar with nuts. Sweet and toasty."
+      }
+    },
+    "spices": {
+      "pt": "Especiarias",
+      "en": "Spices",
+      "def": {
+        "pt": "Especiarias sem nome: o perfumista não diz quais.",
+        "en": "Unnamed spices: the perfumer doesn't say which."
+      }
+    },
+    "cloves": {
+      "pt": "Cravinho",
+      "en": "Cloves",
+      "def": {
+        "pt": "Especiaria quente e picante. Cheira a dentista e a bolo de Natal.",
+        "en": "A warm, sharp spice. Smells like the dentist and Christmas cake."
+      }
+    },
+    "madagascar_vanilla": {
+      "pt": "Baunilha de Madagáscar",
+      "en": "Madagascar vanilla",
+      "def": {
+        "pt": "Baunilha cremosa e doce, a mais comum.",
+        "en": "Creamy, sweet vanilla, the most common kind."
+      }
+    },
+    "myrrh": {
+      "pt": "Mirra",
+      "en": "Myrrh",
+      "def": {
+        "pt": "Resina de árvore usada nas igrejas. Amarga, balsâmica e um pouco a terra.",
+        "en": "A tree resin burned in churches. Bitter, balsamic and slightly earthy."
+      }
+    },
+    "honeysuckle": {
+      "pt": "Madressilva",
+      "en": "Honeysuckle",
+      "def": {
+        "pt": "Flor das sebes, doce e a mel. Cheira a verão.",
+        "en": "A hedgerow flower, sweet and honeyed. Smells of summer."
+      }
+    },
+    "litchi": {
+      "pt": "Líchia",
+      "en": "Lychee"
+    },
+    "ambrette_musk_mallow": {
+      "pt": "Ambreta",
+      "en": "Ambrette",
+      "def": {
+        "pt": "Semente de uma planta parente do hibisco. Almiscarada, a pera e a pele.",
+        "en": "Seed of a hibiscus relative. Musky, pear-like and skin-like."
+      }
+    },
+    "amalfi_lemon": {
+      "pt": "Limão de Amalfi",
+      "en": "Amalfi lemon",
+      "def": {
+        "pt": "Limão da costa italiana. Mais doce e perfumado que o limão comum.",
+        "en": "Lemon from the Italian coast. Sweeter and more fragrant than plain lemon."
+      }
+    },
+    "narcissus": {
+      "pt": "Narciso",
+      "en": "Narcissus",
+      "def": {
+        "pt": "Flor de primavera. Intensa e verde, um pouco a feno e animal.",
+        "en": "A spring flower. Intense and green, slightly hay-like and animalic."
+      }
+    },
+    "turkish_rose": {
+      "pt": "Rosa turca",
+      "en": "Turkish rose",
+      "def": {
+        "pt": "Rosa damascena da Turquia. Rica e um pouco picante.",
+        "en": "Damask rose from Turkey. Rich and slightly spicy."
+      }
+    },
+    "cacao": {
+      "pt": "Cacau",
+      "en": "Cacao"
+    },
+    "suede": {
+      "pt": "Camurça",
+      "en": "Suede",
+      "def": {
+        "pt": "Couro macio e aveludado, menos fumado que o couro.",
+        "en": "Soft, velvety leather, less smoky than leather."
+      }
+    },
+    "bourbon_vanilla": {
+      "pt": "Baunilha Bourbon",
+      "en": "Bourbon vanilla",
+      "def": {
+        "pt": "Baunilha das ilhas do Índico, como a Reunião. Rica, um pouco fumada e a rum.",
+        "en": "Vanilla from Indian Ocean islands such as Réunion. Rich, slightly smoky and rum-like."
+      }
+    },
+    "apricot": {
+      "pt": "Alperce",
+      "en": "Apricot"
+    },
+    "lotus": {
+      "pt": "Lótus",
+      "en": "Lotus",
+      "def": {
+        "pt": "Flor aquática. Floral fresco e aguado.",
+        "en": "A water flower. Fresh, watery floral."
+      }
+    },
+    "tea": {
+      "pt": "Chá",
+      "en": "Tea",
+      "def": {
+        "pt": "Chá preto ou verde. Fresco, seco e um pouco amargo.",
+        "en": "Black or green tea. Fresh, dry and slightly bitter."
+      }
+    },
+    "styrax": {
+      "pt": "Estoraque",
+      "en": "Styrax",
+      "def": {
+        "pt": "Resina de árvore. Balsâmica, fumada e um pouco a couro.",
+        "en": "A tree resin. Balsamic, smoky and slightly leathery."
+      }
+    },
+    "red_berries": {
+      "pt": "Frutos vermelhos",
+      "en": "Red berries"
+    },
+    "cyclamen": {
+      "pt": "Ciclâmen",
+      "en": "Cyclamen",
+      "def": {
+        "pt": "Flor de inverno. Fresca, aguada e um pouco verde.",
+        "en": "A winter flower. Fresh, watery and slightly green."
+      }
+    },
+    "damask_rose": {
+      "pt": "Rosa damascena",
+      "en": "Damask rose",
+      "def": {
+        "pt": "A rosa clássica da perfumaria. Rica, doce e um pouco frutada.",
+        "en": "The classic perfumery rose. Rich, sweet and slightly fruity."
+      }
+    },
+    "white_flowers": {
+      "pt": "Flores brancas",
+      "en": "White flowers",
+      "def": {
+        "pt": "Jasmim, tuberosa, gardénia e afins, sem dizer quais. Cremosas e intensas.",
+        "en": "Jasmine, tuberose, gardenia and the like, unnamed. Creamy and heady."
+      }
+    },
+    "opoponax": {
+      "pt": "Opopónax",
+      "en": "Opoponax",
+      "def": {
+        "pt": "Também chamada mirra doce. Resina quente e balsâmica, um pouco a mel.",
+        "en": "Also called sweet myrrh. A warm, balsamic resin, slightly honeyed."
+      }
+    },
+    "fig": {
+      "pt": "Figo",
+      "en": "Fig",
+      "def": {
+        "pt": "Fruto e folha da figueira. Verde, leitoso e um pouco a coco.",
+        "en": "Fruit and leaf of the fig tree. Green, milky and slightly coconut-like."
+      }
+    },
+    "civet": {
+      "pt": "Civeta",
+      "en": "Civet",
+      "def": {
+        "pt": "Vinha de um animal; hoje é feita em laboratório. Animal e quente; em dose pequena dá sensualidade.",
+        "en": "Once taken from an animal, now made in a lab. Animalic and warm; in small doses it adds sensuality."
+      }
+    },
+    "floral_notes": {
+      "pt": "Notas florais",
+      "en": "Floral notes",
+      "def": {
+        "pt": "Flores sem nome: o perfumista não diz quais.",
+        "en": "Unnamed flowers: the perfumer doesn't say which."
+      }
+    },
+    "fruity_notes": {
+      "pt": "Notas frutadas",
+      "en": "Fruity notes",
+      "def": {
+        "pt": "Frutos sem nome: o perfumista não diz quais.",
+        "en": "Unnamed fruits: the perfumer doesn't say which."
+      }
+    },
+    "sugar": {
+      "pt": "Açúcar",
+      "en": "Sugar"
+    },
+    "african_orange_flower": {
+      "pt": "Flor de laranjeira africana",
+      "en": "African orange flower",
+      "def": {
+        "pt": "Flor de laranjeira do Norte de África. Doce, floral e um pouco a mel.",
+        "en": "Orange blossom from North Africa. Sweet, floral and slightly honeyed."
+      }
+    },
+    "blackberry": {
+      "pt": "Amora",
+      "en": "Blackberry"
+    },
+    "birch": {
+      "pt": "Bétula",
+      "en": "Birch",
+      "def": {
+        "pt": "Casca de árvore destilada. Fumo e couro; o cheiro clássico do couro em perfumaria.",
+        "en": "Distilled tree bark. Smoke and leather; the classic leather smell in perfumery."
+      }
+    },
+    "lilac": {
+      "pt": "Lilás",
+      "en": "Lilac",
+      "def": {
+        "pt": "Flor de primavera. Floral fresco, um pouco a amêndoa.",
+        "en": "A spring flower. Fresh floral, slightly almond-like."
+      }
+    },
+    "frangipani": {
+      "pt": "Frangipani",
+      "en": "Frangipani",
+      "def": {
+        "pt": "Flor tropical, também chamada plumeria. Cremosa, a coco e pêssego.",
+        "en": "A tropical flower, also called plumeria. Creamy, with coconut and peach."
+      }
+    },
+    "milk": {
+      "pt": "Leite",
+      "en": "Milk"
+    },
+    "licorice": {
+      "pt": "Alcaçuz",
+      "en": "Liquorice",
+      "def": {
+        "pt": "Raiz doce, a anis.",
+        "en": "A sweet root that tastes of anise."
+      }
+    },
+    "melon": {
+      "pt": "Melão",
+      "en": "Melon"
+    },
+    "cherry": {
+      "pt": "Cereja",
+      "en": "Cherry"
+    },
+    "mango": {
+      "pt": "Manga",
+      "en": "Mango"
+    },
+    "angelica": {
+      "pt": "Angélica",
+      "en": "Angelica",
+      "def": {
+        "pt": "Raiz de uma planta. Verde, a terra e a almíscar.",
+        "en": "A plant root. Green, earthy and musky."
+      }
+    },
+    "star_anise": {
+      "pt": "Anis-estrelado",
+      "en": "Star anise",
+      "def": {
+        "pt": "Especiaria em forma de estrela, a alcaçuz.",
+        "en": "A star-shaped spice that smells of liquorice."
+      }
+    },
+    "strawberry": {
+      "pt": "Morango",
+      "en": "Strawberry"
+    },
+    "thyme": {
+      "pt": "Tomilho",
+      "en": "Thyme"
+    }
+  },
+  "glossary": [
+    {
+      "terms": {
+        "pt": [
+          "fougères",
+          "fougère"
+        ],
+        "en": [
+          "fougères",
+          "fougère"
+        ]
+      },
+      "def": {
+        "pt": "Fougère («feto» em francês): o estilo clássico masculino de lavanda, feno e musgo. É o cheiro de barbearia.",
+        "en": "Fougère (French for «fern»): the classic men's style of lavender, hay and moss. The barbershop smell."
+      }
+    },
+    {
+      "terms": {
+        "pt": [
+          "ambroxan"
+        ],
+        "en": [
+          "ambroxan"
+        ]
+      },
+      "def": {
+        "pt": "Versão de laboratório do âmbar-cinzento. Salgado e amadeirado, nota-se de longe; está em muitos perfumes recentes.",
+        "en": "Lab-made version of ambergris. Salty and woody, noticeable from afar; in many recent perfumes."
+      }
+    },
+    {
+      "terms": {
+        "pt": [
+          "blue"
+        ],
+        "en": [
+          "blue"
+        ]
+      },
+      "def": {
+        "pt": "«Blue fragrances»: perfumes frescos, aquáticos e algo doces que dominaram 2010–2020, muitos em frasco azul (Bleu de Chanel, Sauvage, Invictus).",
+        "en": "«Blue fragrances»: fresh, aquatic, slightly sweet scents that dominated 2010–2020, many in blue bottles (Bleu de Chanel, Sauvage, Invictus)."
+      }
+    },
+    {
+      "terms": {
+        "pt": [
+          "nicho"
+        ],
+        "en": [
+          "niche"
+        ]
+      },
+      "def": {
+        "pt": "Perfumaria de nicho: marcas ou linhas mais caras e de menor escala, com cheiros menos consensuais do que os perfumes de grande consumo.",
+        "en": "Niche perfumery: pricier, smaller-scale brands or lines, with less crowd-pleasing scents than mass-market perfume."
+      }
+    },
+    {
+      "terms": {
+        "pt": [
+          "colónias",
+          "colónia",
+          "Cologne",
+          "Eau de Cologne",
+          "EDC"
+        ],
+        "en": [
+          "colognes",
+          "Eau de Cologne",
+          "Cologne",
+          "EDC"
+        ]
+      },
+      "def": {
+        "pt": "Água-de-colónia: a concentração mais leve, com 2–5% de óleo aromático, tradicionalmente cítrica. Hoje também é usado só como nome comercial.",
+        "en": "Eau de cologne: the lightest concentration, 2–5% aromatic oil, traditionally citrus. Today it's also used as a mere label."
+      }
+    },
+    {
+      "terms": {
+        "pt": [
+          "Eau de Toilette",
+          "EDT"
+        ],
+        "en": [
+          "Eau de Toilette",
+          "EDT"
+        ]
+      },
+      "def": {
+        "pt": "Eau de Toilette: 5–15% de óleo aromático. A concentração mais comum nos perfumes masculinos de loja.",
+        "en": "Eau de Toilette: 5–15% aromatic oil. The most common strength for men's designer perfume."
+      }
+    },
+    {
+      "terms": {
+        "pt": [
+          "Eau de Parfum",
+          "EDP"
+        ],
+        "en": [
+          "Eau de Parfum",
+          "EDP"
+        ]
+      },
+      "def": {
+        "pt": "Eau de Parfum: 15–20% de óleo aromático. Costuma durar mais e ser mais denso que um EDT.",
+        "en": "Eau de Parfum: 15–20% aromatic oil. Usually lasts longer and feels denser than an EDT."
+      }
+    },
+    {
+      "terms": {
+        "pt": [
+          "Extrait",
+          "Parfum"
+        ],
+        "en": [
+          "Extrait",
+          "Parfum"
+        ]
+      },
+      "def": {
+        "pt": "Parfum ou Extrait de Parfum: a concentração mais alta, 20–30% de óleo aromático. Usa-se em pouca quantidade.",
+        "en": "Parfum or Extrait de Parfum: the highest concentration, 20–30% aromatic oil. A little goes a long way."
+      }
+    },
+    {
+      "terms": {
+        "pt": [
+          "projeta",
+          "projetado"
+        ],
+        "en": [
+          "projects",
+          "projecting"
+        ]
+      },
+      "def": {
+        "pt": "Projetar: até onde o perfume chega. Um perfume que projeta muito sente-se a metros de distância.",
+        "en": "Projection: how far a perfume reaches. One that projects a lot can be smelled metres away."
+      }
+    },
+    {
+      "terms": {
+        "pt": [
+          "notas marinhas",
+          "acorde marinho"
+        ],
+        "en": [
+          "marine notes",
+          "marine accord"
+        ]
+      },
+      "def": {
+        "pt": "Moléculas sintéticas que lembram mar, sal e ar livre.",
+        "en": "Synthetic molecules that recall sea, salt and open air."
+      }
+    },
+    {
+      "terms": {
+        "pt": [
+          "ozono"
+        ],
+        "en": [
+          "ozone"
+        ]
+      },
+      "def": {
+        "pt": "Cheiro a ar limpo, como depois de uma trovoada. Sintético.",
+        "en": "The smell of clean air, like after a thunderstorm. Synthetic."
+      }
+    },
+    {
+      "terms": {
+        "pt": [
+          "resinas",
+          "resinoso",
+          "resina"
+        ],
+        "en": [
+          "resins",
+          "resinous",
+          "resin"
+        ]
+      },
+      "def": {
+        "pt": "Seiva endurecida de árvores, como o incenso. Quente, densa, às vezes doce ou fumada.",
+        "en": "Hardened tree sap, like incense. Warm, dense, sometimes sweet or smoky."
+      }
+    },
+    {
+      "terms": {
+        "pt": [
+          "almíscar"
+        ],
+        "en": [
+          "musk"
+        ]
+      },
+      "def": {
+        "pt": "Cheiro suave a pele limpa e quente. Dá corpo e dura muito.",
+        "en": "A soft smell of clean, warm skin. Adds body and lasts long."
+      }
+    },
+    {
+      "terms": {
+        "pt": [
+          "âmbar"
+        ],
+        "en": [
+          "amber"
+        ]
+      },
+      "def": {
+        "pt": "Não é a pedra: mistura de baunilha e resinas (seivas de árvore). Quente e doce.",
+        "en": "Not the stone: a blend of vanilla and resins (tree saps). Warm and sweet."
+      }
+    },
+    {
+      "terms": {
+        "pt": [
+          "fava tonka",
+          "tonka"
+        ],
+        "en": [
+          "tonka bean",
+          "tonka"
+        ]
+      },
+      "def": {
+        "pt": "Fava sul-americana com cheiro a baunilha, amêndoa e feno.",
+        "en": "A South American bean that smells of vanilla, almond and hay."
+      }
+    },
+    {
+      "terms": {
+        "pt": [
+          "vetiver"
+        ],
+        "en": [
+          "vetiver"
+        ]
+      },
+      "def": {
+        "pt": "Raiz de uma erva tropical. Terrosa, fumada e um pouco amarga, como terra húmida.",
+        "en": "Root of a tropical grass. Earthy, smoky and slightly bitter, like damp soil."
+      }
+    },
+    {
+      "terms": {
+        "pt": [
+          "sândalo"
+        ],
+        "en": [
+          "sandalwood"
+        ]
+      },
+      "def": {
+        "pt": "Madeira indiana cremosa. Suave e duradoura.",
+        "en": "A creamy Indian wood. Smooth and long-lasting."
+      }
+    },
+    {
+      "terms": {
+        "pt": [
+          "guaiaco"
+        ],
+        "en": [
+          "guaiac"
+        ]
+      },
+      "def": {
+        "pt": "Madeira com cheiro a fogueira, ligeiramente doce.",
+        "en": "A wood that smells of campfire, slightly sweet."
+      }
+    },
+    {
+      "terms": {
+        "pt": [
+          "patchouli"
+        ],
+        "en": [
+          "patchouli"
+        ]
+      },
+      "def": {
+        "pt": "Folha seca de uma planta asiática. Terrosa, escura, um pouco doce.",
+        "en": "Dried leaf of an Asian plant. Earthy, dark, slightly sweet."
+      }
+    },
+    {
+      "terms": {
+        "pt": [
+          "incenso"
+        ],
+        "en": [
+          "incense"
+        ]
+      },
+      "def": {
+        "pt": "Resinas queimadas, como numa igreja. Fumado, seco e frio.",
+        "en": "Burnt resins, like in a church. Smoky, dry and cool."
+      }
+    },
+    {
+      "terms": {
+        "pt": [
+          "bergamota"
+        ],
+        "en": [
+          "bergamot"
+        ]
+      },
+      "def": {
+        "pt": "Citrino amargo italiano. É o cheiro do chá Earl Grey.",
+        "en": "Bitter Italian citrus. It's the smell of Earl Grey tea."
+      }
+    },
+    {
+      "terms": {
+        "pt": [
+          "cardamomo"
+        ],
+        "en": [
+          "cardamom"
+        ]
+      },
+      "def": {
+        "pt": "Especiaria fresca, quase mentolada. Dá frescura sem ser cítrica.",
+        "en": "A cool, almost minty spice. Adds freshness without citrus."
+      }
+    },
+    {
+      "terms": {
+        "pt": [
+          "Creed Aventus"
+        ],
+        "en": [
+          "Creed Aventus"
+        ]
+      },
+      "def": {
+        "pt": "Perfume de nicho de 2010 muito famoso e caro (cerca de 300 € por 100 ml), com ananás, bétula fumada e musgo. Referência para muitos «clones».",
+        "en": "A famous, expensive 2010 niche perfume (around €300 per 100 ml), with pineapple, smoky birch and moss. The reference for many «clones»."
+      }
+    },
+    {
+      "terms": {
+        "pt": [
+          "chipres",
+          "chipre"
+        ],
+        "en": [
+          "chypres",
+          "chypre"
+        ]
+      },
+      "def": {
+        "pt": "Chipre: estilo clássico de citrinos por cima de musgo de carvalho e patchouli. Seco e elegante.",
+        "en": "Chypre: a classic style of citrus over oakmoss and patchouli. Dry and elegant."
+      }
+    },
+    {
+      "terms": {
+        "pt": [
+          "aldeídicos",
+          "aldeídico",
+          "aldeídos"
+        ],
+        "en": [
+          "aldehydic",
+          "aldehydes"
+        ]
+      },
+      "def": {
+        "pt": "Aldeídos: moléculas sintéticas com cheiro a sabão, cera e ferro de engomar quente. O brilho do Chanel Nº 5.",
+        "en": "Aldehydes: synthetic molecules that smell of soap, wax and a hot iron. The sparkle in Chanel No 5."
+      }
+    },
+    {
+      "terms": {
+        "pt": [
+          "gourmand"
+        ],
+        "en": [
+          "gourmands",
+          "gourmand"
+        ]
+      },
+      "def": {
+        "pt": "Gourmand: perfume que cheira a sobremesa: baunilha, caramelo, chocolate, praliné.",
+        "en": "Gourmand: a perfume that smells like dessert: vanilla, caramel, chocolate, praline."
+      }
+    }
+  ],
+  "community": {
+    "source": "Fragrantica",
+    "url": "https://www.fragrantica.com",
+    "scales": {
+      "sillage": [
+        1,
+        4
+      ],
+      "longevity": [
+        1,
+        5
+      ]
+    },
+    "minVotes": 100
+  },
+  "groupWords": {
+    "Oriental": {
+      "pt": "oriental",
+      "en": "Oriental"
+    },
+    "Floral": {
+      "pt": "floral",
+      "en": "Floral"
+    },
+    "Woody": {
+      "pt": "amadeirado",
+      "en": "Woody"
+    },
+    "Aromatic": {
+      "pt": "aromático",
+      "en": "Aromatic"
+    },
+    "Chypre": {
+      "pt": "chipre",
+      "en": "Chypre"
+    },
+    "Citrus": {
+      "pt": "cítrico",
+      "en": "Citrus"
+    },
+    "Leather": {
+      "pt": "couro",
+      "en": "Leather"
+    },
+    "Fruity": {
+      "pt": "frutado",
+      "en": "Fruity"
+    },
+    "Gourmand": {
+      "pt": "gourmand",
+      "en": "Gourmand"
+    },
+    "Musk": {
+      "pt": "almiscarado",
+      "en": "Musk"
+    },
+    "Spicy": {
+      "pt": "especiado",
+      "en": "Spicy"
+    },
+    "Vanilla": {
+      "pt": "baunilhado",
+      "en": "Vanilla"
+    },
+    "Fougere": {
+      "pt": "fougère",
+      "en": "Fougère"
+    },
+    "Aquatic": {
+      "pt": "aquático",
+      "en": "Aquatic"
+    },
+    "Green": {
+      "pt": "verde",
+      "en": "Green"
+    },
+    "Aldehyde": {
+      "pt": "aldeídico",
+      "en": "Aldehyde"
+    }
+  }
+}

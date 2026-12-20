@@ -1,4 +1,4 @@
-https://d-leitao.github.io/perfume-map-site/
+https://d-leitao.github.io/perfumes-mapped/
 
 <img width="1388" height="824" alt="image" src="https://github.com/user-attachments/assets/4d1bcb04-3188-4ccf-a0a4-3906468eee6c" />
 
